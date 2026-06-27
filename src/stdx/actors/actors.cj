@@ -15,36 +15,35 @@
 
 package stdx.actors
 
+import std.collection.concurrent.ConcurrentLinkedQueue
+
 public class SequentialDispatcher {
     let mailbox: Mailbox
+    let numMsg: SingleConsumerSemaphore
     let threadHandle: Future<Unit>
 
     public init(enableReceiverPriority!: Bool = false) {
         this.mailbox = if (enableReceiverPriority) {
-            BoundedPriorityMailbox()
+            UnboundedPriorityMailbox()
         } else {
-            BoundedMailbox()
+            UnboundedMailbox()
         }
-        this.threadHandle = startActorLoop(mailbox)
+        this.numMsg = SingleConsumerSemaphore()
+        this.threadHandle = startActorLoop(mailbox, numMsg)
     }
 
-    static func startActorLoop<M>(mailbox: M): Future<Unit> where M <: Mailbox {
+    static func startActorLoop(mailbox: Mailbox, numMsg: SingleConsumerSemaphore): Future<Unit> {
         spawn {
             while (true) {
+                numMsg.wait()
+
                 if (Thread.currentThread.hasPendingCancellation) {
                     return
                 }
 
-                let f = match (mailbox.remove(timeout: Duration.second)) {
-                    case Some((_, f)) =>
-                        f
-                    case None => continue
-                }
-
-                try {
-                    f()
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                match (mailbox.remove()) {
+                    case Some((_, f)) => f()
+                    case None => ()
                 }
             }
         }
@@ -53,10 +52,14 @@ public class SequentialDispatcher {
     public func post<T>(f: () -> T, priority!: Int64 = 5): ActorFuture<T> {
         let fut = ActorFuture<T>(f)
         mailbox.add((this, fut.execute), priority)
+        numMsg.signal()
         return fut
     }
 
     ~init() {
-        threadHandle.cancel()
+        while (!threadHandle.thread.hasPendingCancellation) {
+            threadHandle.cancel()
+        }
+        numMsg.signal()
     }
 }

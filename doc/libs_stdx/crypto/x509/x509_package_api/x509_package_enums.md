@@ -66,7 +66,7 @@ public override func toString(): String
 import stdx.crypto.x509.*
 
 main() {
-    // 创建一个 PublicKeyAlgorithm 枚举值
+    // 创建一个PublicKeyAlgorithm枚举值
     let algorithm = PublicKeyAlgorithm.RSA
 
     // 获取算法的字符串表示
@@ -104,7 +104,7 @@ public override operator func !=(other: PublicKeyAlgorithm): Bool
 import stdx.crypto.x509.*
 
 main() {
-    // 创建两个 PublicKeyAlgorithm 枚举值
+    // 创建两个PublicKeyAlgorithm枚举值
     let alg1 = PublicKeyAlgorithm.RSA
     let alg2 = PublicKeyAlgorithm.ECDSA
 
@@ -148,7 +148,7 @@ public override operator func ==(other: PublicKeyAlgorithm): Bool
 import stdx.crypto.x509.*
 
 main() {
-    // 创建两个 PublicKeyAlgorithm 枚举值
+    // 创建两个PublicKeyAlgorithm枚举值
     let alg1 = PublicKeyAlgorithm.RSA
     let alg2 = PublicKeyAlgorithm.ECDSA
 
@@ -173,29 +173,15 @@ RSA == RSA: true
 
 ```cangjie
 public enum SignatureAlgorithm <: Equatable<SignatureAlgorithm> & ToString {
-    | MD2WithRSA
-    | MD5WithRSA
-    | SHA1WithRSA
-    | SHA256WithRSA
-    | SHA384WithRSA
-    | SHA512WithRSA
-    | DSAWithSHA1
-    | DSAWithSHA256
-    | ECDSAWithSHA1
-    | ECDSAWithSHA256
-    | ECDSAWithSHA384
-    | ECDSAWithSHA512
-    | UnknownSignatureAlgorithm
+    | MD2WithRSA | MD5WithRSA | SHA1WithRSA | SHA256WithRSA | SHA384WithRSA
+    | SHA512WithRSA | DSAWithSHA1 | DSAWithSHA256 | ECDSAWithSHA1 | ECDSAWithSHA256
+    | ECDSAWithSHA384 | ECDSAWithSHA512 | UnknownSignatureAlgorithm
 }
 ```
 
 功能：证书签名算法（[Signature](x509_package_structs.md#struct-signature) Algorithm）是用于数字证书签名的算法，它是一种将数字证书中的公钥和其他信息进行加密的算法，以确保数字证书的完整性和真实性。
 
 目前支持签名算法的种类包括：MD2WithRSA 、MD5WithRSA 、SHA1WithRSA 、SHA256WithRSA 、SHA384WithRSA、SHA512WithRSA、DSAWithSHA1、DSAWithSHA256、ECDSAWithSHA1、ECDSAWithSHA256、ECDSAWithSHA384 和 ECDSAWithSHA512。
-
-> **注意：**
->
-> MD2WithRSA、MD5WithRSA、SHA1WithRSA、DSAWithSHA1、ECDSAWithSHA1 已被证明存在安全漏洞，请谨慎使用。
 
 父类型：
 
@@ -325,7 +311,7 @@ public override func toString(): String
 import stdx.crypto.x509.*
 
 main() {
-    // 创建一个 SignatureAlgorithm 枚举值
+    // 创建一个SignatureAlgorithm枚举值
     let algorithm = SignatureAlgorithm.SHA256WithRSA
 
     // 获取算法的字符串表示
@@ -363,7 +349,7 @@ public override operator func !=(other: SignatureAlgorithm): Bool
 import stdx.crypto.x509.*
 
 main() {
-    // 创建两个 SignatureAlgorithm 枚举值
+    // 创建两个SignatureAlgorithm枚举值
     let alg1 = SignatureAlgorithm.SHA256WithRSA
     let alg2 = SignatureAlgorithm.ECDSAWithSHA256
 
@@ -407,7 +393,7 @@ public override operator func ==(other: SignatureAlgorithm): Bool
 import stdx.crypto.x509.*
 
 main() {
-    // 创建两个 SignatureAlgorithm 枚举值
+    // 创建两个SignatureAlgorithm枚举值
     let alg1 = SignatureAlgorithm.SHA256WithRSA
     let alg2 = SignatureAlgorithm.ECDSAWithSHA256
 

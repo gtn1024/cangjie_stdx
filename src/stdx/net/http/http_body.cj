@@ -115,14 +115,13 @@ class HttpNormalBody <: SeekableInputStream {
     HttpNormalBody(let body: HttpNormalBodyProvider) {
         contentLength = body.length
         remainingLength = contentLength
-        let buf = Array<Byte>(READ_CHUNK_SIZE, repeat: 0)
-        let chunks = ArrayList<Byte>()
-        var len = body.read(buf)
-        while (len != 0) {
-            chunks.add(all: buf[..len])
-            len = body.read(buf)
-        }
-        data = chunks.toArray()
+        data = Array<Byte>(contentLength, repeat: 0)
+        var len = 0
+        var readLen = 0
+        do {
+            len = body.read(data[readLen..])
+            readLen += len
+        } while (len != 0)
     }
 
     public prop length: Int64 {

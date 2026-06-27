@@ -1,0 +1,650 @@
+[
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/fscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/fscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/fwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/fwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/gets_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/gets_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/gets_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/gets_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memmove_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memmove_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memmove_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memmove_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memset_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memset_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memset_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/memset_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/scanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/scanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/scanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/scanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/securecutil.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/securecutil.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/securecutil.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/securecutil.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureinput_a.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_a.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_a.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureinput_a.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureinput_w.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_w.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_w.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureinput_w.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureprintoutput_a.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_a.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_a.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureprintoutput_a.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureprintoutput_w.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_w.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_w.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/secureprintoutput_w.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/snprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/snprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/snprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/snprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/sprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/sprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/sscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/sscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strcat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strcat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strncat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strncat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strncpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strncpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strtok_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strtok_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strtok_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/strtok_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/swprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/swprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/swscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/swscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vfscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vfscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vfwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vfwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsnprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsnprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsnprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsnprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vsscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vswprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vswprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vswscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vswscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/vwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcscat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcscat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcscpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcscpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcsncat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcsncat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcsncpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcsncpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcstok_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcstok_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcstok_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wcstok_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wmemcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wmemcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wmemmove_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemmove_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemmove_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wmemmove_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -Dboundscheck_EXPORTS -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck.dir/src/wscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/fscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/fscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/fwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/fwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/fwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/gets_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/gets_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/gets_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/gets_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memmove_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memmove_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memmove_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memmove_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memset_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memset_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/memset_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/memset_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/scanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/scanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/scanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/scanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/securecutil.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/securecutil.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/securecutil.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/securecutil.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureinput_a.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_a.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_a.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureinput_a.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureinput_w.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_w.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureinput_w.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureinput_w.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureprintoutput_a.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_a.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_a.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureprintoutput_a.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureprintoutput_w.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_w.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/secureprintoutput_w.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/secureprintoutput_w.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/snprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/snprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/snprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/snprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/sprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/sprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/sscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/sscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/sscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strcat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strcat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strncat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strncat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strncpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strncpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strncpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strtok_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strtok_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/strtok_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/strtok_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/swprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/swprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/swscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/swscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/swscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vfscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vfscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vfwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vfwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vfwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsnprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsnprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsnprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsnprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vsscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vsscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vswprintf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswprintf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswprintf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vswprintf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vswscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vswscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vswscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vwscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vwscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/vwscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/vwscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcscat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcscat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcscpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcscpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcscpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcsncat_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncat_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncat_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcsncat_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcsncpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcsncpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcsncpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcstok_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcstok_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wcstok_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wcstok_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wmemcpy_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemcpy_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemcpy_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wmemcpy_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wmemmove_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemmove_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wmemmove_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wmemmove_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/./include -fstack-protector-all  -D_FORTIFY_SOURCE=2 -O2 -fPIC -o third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wscanf_s.c.o -c /home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wscanf_s.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/third_party/boundscheck-v1.1.16/src/wscanf_s.c",
+  "output": "third_party/boundscheck-v1.1.16/CMakeFiles/boundscheck-static.dir/src/wscanf_s.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/build_temp/build/third_party/zlib/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/compress/zlib/native/CMakeFiles/stdx.compress.zlibFFI-objs.dir/zlib.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/compress/zlib/native/zlib.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/compress/zlib/native/zlib.c",
+  "output": "src/stdx/compress/zlib/native/CMakeFiles/stdx.compress.zlibFFI-objs.dir/zlib.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/compress/tar/native/CMakeFiles/stdx.compress.tarFFI-objs.dir/tar_native_unix.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/compress/tar/native/tar_native_unix.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/compress/tar/native/tar_native_unix.c",
+  "output": "src/stdx/compress/tar/native/CMakeFiles/stdx.compress.tarFFI-objs.dir/tar_native_unix.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/compat.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/compat.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/compat.c",
+  "output": "src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/compat.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/crypto_errors.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/crypto_errors.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/crypto_errors.c",
+  "output": "src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/crypto_errors.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/keys.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/keys.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/keys/native/keys.c",
+  "output": "src/stdx/crypto/keys/native/CMakeFiles/stdx.crypto.keysFFI-objs.dir/keys.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/der_cert.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/der_cert.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/der_cert.c",
+  "output": "src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/der_cert.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/rootca.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/rootca.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/rootca.c",
+  "output": "src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/rootca.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/x509_keys_certs.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/x509_keys_certs.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/crypto/x509/native/x509_keys_certs.c",
+  "output": "src/stdx/crypto/x509/native/CMakeFiles/stdx.crypto.x509FFI-objs.dir/x509_keys_certs.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/dynamicLoader/CMakeFiles/cangjie-dynamicLoader-opensslFFI-objs.dir/opensslSymbols.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader/opensslSymbols.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader/opensslSymbols.c",
+  "output": "src/stdx/dynamicLoader/CMakeFiles/cangjie-dynamicLoader-opensslFFI-objs.dir/opensslSymbols.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DCANGJIE_OPENSSL_RESOLVE_AUTO=1 -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -Wno-deprecated-declarations -o src/stdx/dynamicLoader/CMakeFiles/cangjie-dynamicLoader-opensslFFI-auto-objs.dir/opensslSymbols.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader/opensslSymbols.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader/opensslSymbols.c",
+  "output": "src/stdx/dynamicLoader/CMakeFiles/cangjie-dynamicLoader-opensslFFI-auto-objs.dir/opensslSymbols.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/encoding/json/native/CMakeFiles/stdx.encoding.jsonFFI-objs.dir/json_string_escape.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/encoding/json/native/json_string_escape.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/encoding/json/native/json_string_escape.c",
+  "output": "src/stdx/encoding/json/native/CMakeFiles/stdx.encoding.jsonFFI-objs.dir/json_string_escape.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/encoding/json/stream/native/CMakeFiles/stdx.encoding.json.streamFFI-objs.dir/utils.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/encoding/json/stream/native/utils.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/encoding/json/stream/native/utils.c",
+  "output": "src/stdx/encoding/json/stream/native/CMakeFiles/stdx.encoding.json.streamFFI-objs.dir/utils.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/cj_sancov_standard.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/cj_sancov_standard.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/cj_sancov_standard.c",
+  "output": "src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/cj_sancov_standard.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/fake_stacktrace_printer.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/fake_stacktrace_printer.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/fake_stacktrace_printer.c",
+  "output": "src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/fake_stacktrace_printer.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/utf8_fix.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/utf8_fix.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/fuzz/fuzz/native/utf8_fix.c",
+  "output": "src/stdx/fuzz/fuzz/native/CMakeFiles/stdx.fuzz.fuzzFFI-objs.dir/utf8_fix.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/alpn.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/alpn.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/alpn.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/alpn.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/ciphers.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/ciphers.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/ciphers.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/ciphers.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/dhparam.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/dhparam.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/dhparam.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/dhparam.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/errors.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/errors.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/errors.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/errors.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/hostname.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/hostname.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/hostname.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/hostname.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_asymcipher.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_asymcipher.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_asymcipher.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_asymcipher.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_helper.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_helper.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_helper.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_helper.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_keymgt.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_keymgt.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_keymgt.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_keymgt.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_signature.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_signature.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/provider_signature.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/provider_signature.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/sessions.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/sessions.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/sessions.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/sessions.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls-impl.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls-impl.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls-impl.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls-impl.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls_bio.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls_bio.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls_bio.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls_bio.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls_keys_certs.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls_keys_certs.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/tls_keys_certs.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/tls_keys_certs.c.o"
+},
+{
+  "directory": "/home/getn/repos/cangjie_stdx_fix/build_temp/build",
+  "command": "/usr/bin/gcc -DCANGJIE_CODEGEN_CJNATIVE_BACKEND -DNDEBUG -DRELEASE -D__linux__ -I/home/getn/repos/cangjie_stdx_fix/src/../third_party/boundscheck-v1.1.16/include -I/home/getn/repos/cangjie_stdx_fix/src/stdx/dynamicLoader -Wall -Wsign-compare -Werror -Wdate-time -fsigned-char -fno-omit-frame-pointer -pipe -fno-common -fno-strict-aliasing -fstack-protector-all -D_FORTIFY_SOURCE=2 -O2 -fPIC -o src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/versions.c.o -c /home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/versions.c",
+  "file": "/home/getn/repos/cangjie_stdx_fix/src/stdx/net/tls/native/versions.c",
+  "output": "src/stdx/net/tls/native/CMakeFiles/stdx.net.tlsFFI-objs.dir/versions.c.o"
+}
+]

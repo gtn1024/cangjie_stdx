@@ -1,6 +1,6 @@
 # SecureRandom 使用
 
-SecureRandom 创建随机数对象。
+Random 创建随机数对象。
 
 示例：
 
@@ -18,7 +18,11 @@ main() {
 }
 ```
 
-可能的运行结果：
+运行结果：
+
+> **说明**
+>
+> 可能出现的运行结果如下（true/false 的选择是随机的）。
 
 ```text
 false

@@ -95,7 +95,7 @@ class HttpClient1 <: HttpClient {
         }
 
         if (request.headers.get("host").isEmpty()) {
-            request.headers.set("host", "${targetAddrPort.addr}:${targetAddrPort.port}")
+            request.headers.set("host", "${httpEngine.addrport.addr}:${httpEngine.addrport.port}")
         }
 
         return httpEngine.sendRequest(request, isToProxy, isToHttpsProxy)
@@ -108,18 +108,12 @@ class HttpClient1 <: HttpClient {
             return (AddrPort(request.url.hostName, request.url.port.ifEmpty(targetPort)), None, false, false)
         } else {
             let proxyUrl = URL.parse(proxy)
-            
-            // check if caller already tries to establish proxying for this request manually, so skip proxying 
-            if (!request.headers.get("host").isEmpty() && request.method == "CONNECT") {
-                return (AddrPort(request.url.hostName, request.url.port.ifEmpty(targetPort)), None, false, false)
-            }
-            
             if (let Some(auth) <- parseProxyAuth(proxyUrl)) {
                 // a client must not generate fields in a TRACE request containing
-                // sensitive data that might be disclosed by the response. such as Cookie
+                // sensitive data that might be disclosed by the response.
+                // such as Cookie
                 // RFC 9110 9.3.8. TRACE
-                // And https proxy will handle authorization in a different way
-                if (request.method != "TRACE" && request.url.scheme != "https") {
+                if (request.method != "TRACE") {
                     request.headers.set("proxy-authorization", auth)
                 }
             }
@@ -246,10 +240,6 @@ class HttpEngine1 {
         logger = client.logger
     }
 
-    private func isIdempotentMethod(method: String): Bool {
-        return ["GET", "HEAD", "OPTIONS", "PUT", "DELETE", "TRACE"].contains(method.toAsciiUpper()) 
-    }
-
     /**
      * @throws HttpException if too many connections to the same server.
      * @throws HttpException if too many 1xx responses.
@@ -268,18 +258,14 @@ class HttpEngine1 {
             closeConnInUse(connNode)
             // prevent connection in the pool is disconnected.
             // reconnect and resend the request
-            if (isIdempotentMethod(request.method)) {
-                httpLogDebug(logger, "[HttpEngine1#sendRequest] Client1_1 connection failed, reconnect and resend request")
-                return reconnectSendRequest(request, isToProxy)
-            } else {
-                throw e
-            }
+            httpLogDebug(logger, "[HttpEngine1#sendRequest] Client1_1 connection failed, reconnect and resend request")
+            reconnectSendRequest(request, isToProxy)
         } catch (e: SocketException | TlsException) {
             closeConnInUse(connNode)
-            if (isFromPool && isIdempotentMethod(request.method)) {
+            if (isFromPool) {
                 httpLogDebug(logger,
                     "[HttpEngine1#sendRequest] Client1_1 connection failed, reconnect and resend request")
-                return reconnectSendRequest(request, isToProxy)
+                reconnectSendRequest(request, isToProxy)
             } else {
                 throw e
             }
@@ -433,14 +419,8 @@ class HttpEngine1 {
 
     func getTunnelConnector(request: HttpRequest): StreamingSocket {
         let headers = HttpHeaders()
-        let host = request.headers.getFirst("Host") ?? (request.url.hostName + ":" + request.url.port.ifEmpty("443"))
-        headers.add("Host", host)
-        let proxyUrl = URL.parse(client.httpsProxy)
-        if (let Some(auth) <- parseProxyAuth(proxyUrl)) {
-            headers.add("proxy-authorization", auth)
-        }
-        let safeProxyUrl = "${proxyUrl.scheme}://${proxyUrl.hostName}:${proxyUrl.port}"
-        httpLogDebug(logger, "[HttpEngine1#getTunnelConnector] Client1_1 getTunnelConnector,https proxy:${safeProxyUrl}")
+        headers.add("Host", request.url.hostName + ":" + request.url.port)
+        httpLogDebug(logger, "[HttpEngine1#getTunnelConnector] Client1_1 getTunnelConnector,https proxy:" + client.httpsProxy.toString())
         let req = HttpRequestBuilder().connect().url(client.httpsProxy).version(HTTP1_1).setHeaders(headers).build()
         let (resp, conn) = httpClient1.connect(req)
         return conn.getOrThrow()
@@ -872,9 +852,13 @@ class ConnNode <: BodyProviderConn {
         // absolute-path ["?" query]
         } else {
             requestTarget.append(canonicalPath(request.url.path))
-            if (let Some(query) <- request.url.query && !query.isEmpty()) {
+            if (let Some(query) <- request.url.query) {
                 requestTarget.append("?")
                 requestTarget.append(query)
+            }
+            if (let Some(fragment) <- request.url.fragment) {
+                requestTarget.append("#")
+                requestTarget.append(fragment)
             }
         }
         return requestTarget
@@ -931,10 +915,7 @@ class ConnNode <: BodyProviderConn {
         // HTTP does not place a predefined limit on the length of each field line,
         // field value, or on the length of a header or trailer section as a whole
         // RFC 9112 5.4.
-        // However, we apply limits to protect against malicious servers.
         let header = HttpHeaders()
-        var headerSize = 0
-        var headerCount = 0
 
         // although the line terminator for the start-line and fields is the sequence CRLF,
         // a recipient may recognize a single LF as a line terminator and ignore any preceding CR
@@ -953,19 +934,6 @@ class ConnNode <: BodyProviderConn {
             // obs-text         = %x80-FF
             // RFC 9110 5.5.
             let (name, value) = parseAndCheckHeaderLine(line, false)
-
-            // Security: Check header size limit
-            headerSize += name.size + value.size + 1
-            if (headerSize >= Int64(DEFAULT_MAX_HEADER_LIST_SIZE)) {
-                throw HttpException("Response header size out of limit ${DEFAULT_MAX_HEADER_LIST_SIZE}.")
-            }
-
-            // Security: Check header count limit
-            headerCount++
-            if (headerCount > Int64(DEFAULT_MAX_HEADER_COUNT)) {
-                throw HttpException("Response header count out of limit ${DEFAULT_MAX_HEADER_COUNT}.")
-            }
-
             header.add(name, value)
             line = readLine()
         }
@@ -1173,7 +1141,6 @@ func toHeaderString(httpHeaders: HttpHeaders): StringBuilder {
 }
 
 class ResponseBodyProviderUtilConnectionClose <: InputStream & Resource {
-    var bytesRead: Int64 = 0
     ResponseBodyProviderUtilConnectionClose(let connNode: ConnNode, let timer: HttpTimer) {}
     // if there is data in the cache,
     // the value is returned immediately
@@ -1183,17 +1150,7 @@ class ResponseBodyProviderUtilConnectionClose <: InputStream & Resource {
         }
 
         try {
-            let n = connNode.conn.read(buf)
-            if (n > 0) {
-                // Security: Check body size limit for responses without Content-Length
-                // This prevents malicious servers from sending unlimited data
-                bytesRead += n
-                if (bytesRead > DEFAULT_MAX_BODY_SIZE) {
-                    connNode.h1Engine.closeConnInUse(connNode)
-                    throw HttpException("Response body size out of limit ${DEFAULT_MAX_BODY_SIZE}.")
-                }
-            }
-            return n
+            return connNode.conn.read(buf)
         } catch (e: Exception) {
             connNode.h1Engine.closeConnInUse(connNode)
             if (e is ConnectionException) { // socket is closed

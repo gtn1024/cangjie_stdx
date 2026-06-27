@@ -38,7 +38,7 @@ __attribute__((visibility("hidden"))) unsigned int GetEcOrderBitsFromGroup(const
     return 0;
 }
 
-__attribute__((visibility("hidden"))) inline int8_t GetKeylessLogLevel(void)
+__attribute__((visibility("hidden"))) inline int8_t GetKeylessLogLevel()
 {
     static int8_t cached = -1;
     if (cached < 0) {
@@ -157,13 +157,9 @@ cleanup:
 __attribute__((visibility("hidden"))) char* GetCertSha256Hex(const X509* crt)
 {
     const size_t bufSize = 65; // 64 hex chars + null terminator
-    char* buf = (char*)malloc(bufSize);
-    if (buf == NULL) {
-        return NULL;
-    }
+    char buf[bufSize];
 
     if (!CertIssuerSerialSha256Hex(crt, buf, bufSize)) {
-        free(buf);
         return NULL;
     }
 
@@ -171,12 +167,9 @@ __attribute__((visibility("hidden"))) char* GetCertSha256Hex(const X509* crt)
     char* out = DYN_OPENSSL_secure_malloc(bufSize, dynMsg);
     KeylessCheckDynMsg(dynMsg, "GetCertSha256Hex");
     if (!out) {
-        free(buf);
         return NULL;
     }
     (void)memcpy_s(out, bufSize, buf, bufSize);
-    free(buf);
-
     return out;
 }
 

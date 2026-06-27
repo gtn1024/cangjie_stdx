@@ -1,8 +1,6 @@
 # HashSet 和 HashMap 序列化
-
-示例：
-
 <!-- verify -->
+
 ```cangjie
 import std.collection.*
 import stdx.serialization.serialization.*
@@ -31,6 +29,7 @@ class Values <: Hashable & Equatable<Values> & Serializable<Values> {
 
     public operator func ==(right: Values): Bool {
         return this.m_data == right.m_data
+        
     }
 
     public operator func !=(right: Values): Bool {
@@ -55,7 +54,7 @@ class Values <: Hashable & Equatable<Values> & Serializable<Values> {
 }
 ```
 
-运行结果：
+运行结果如下：
 
 ```text
 [

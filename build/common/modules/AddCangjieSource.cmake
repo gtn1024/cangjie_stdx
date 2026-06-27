@@ -7,227 +7,6 @@
 
 set(CANGJIE_LIB_DIR "modules")
 string(TOLOWER "${CMAKE_BUILD_TYPE}" lowercase_build_type)
-
-# Resolve a list of CMake target names / plain file paths to the actual output
-# files those targets produce, so that add_custom_command(OUTPUT) DEPENDS can
-# track them via file timestamps.
-#
-# Targets created by add_cangjie_library store their primary output path in the
-# CJ_OUTPUT_FILE property.  Targets created by make_cangjie_lib store theirs in
-# CJ_LIB_OUTPUT_FILE.  For any other CMake target the property is absent and we
-# fall back to the raw name (which covers plain-file dependencies and native
-# add_library / add_executable targets whose output CMake tracks automatically).
-#
-# Usage:
-#   cj_resolve_depends(out_var dep1 dep2 ...)
-function(cj_resolve_depends out_var)
-    set(resolved)
-    foreach(dep ${ARGN})
-        if(TARGET ${dep})
-            get_target_property(dep_file ${dep} CJ_OUTPUT_FILE)
-            if(NOT dep_file)
-                get_target_property(dep_file ${dep} CJ_LIB_OUTPUT_FILE)
-            endif()
-            if(dep_file)
-                list(APPEND resolved ${dep_file})
-            else()
-                # Native target (add_library/add_executable) or custom target
-                # without a tracked output – keep the name so CMake can at
-                # least enforce ordering.
-                list(APPEND resolved ${dep})
-            endif()
-        else()
-            # Plain file path.
-            list(APPEND resolved ${dep})
-        endif()
-    endforeach()
-    set(${out_var} ${resolved} PARENT_SCOPE)
-endfunction()
-
-function(add_cangjie_macro_library_in_local target_name)
-    set(options
-        NO_SUB_PKG
-        INSTALL)
-    set(one_value_args
-        OUTPUT_NAME
-        OUTPUT_DIR
-        PACKAGE_NAME
-        MODULE_NAME
-        SOURCE_DIR)
-    set(multi_value_args SOURCES DEPENDS FFI LINK_LIBS)
-    cmake_parse_arguments(
-        CANGJIELIB
-        "${options}"
-        "${one_value_args}"
-        "${multi_value_args}"
-        ${ARGN})
-
-    # Do not use ${CMAKE_EXECUTABLE_SUFFIX} here, because its value is determined by the target platform, not the host.
-    # Determine the suffix according to the host instead.
-    set(cangjie_compiler_tool "cjc$<$<BOOL:${CMAKE_HOST_WIN32}>:.exe>")
-
-    # Set no-sub-pkg
-    if(CANGJIELIB_NO_SUB_PKG)
-        set(no_sub_pkg "--no-sub-pkg")
-    endif()
-
-    list(APPEND cangjie_compile_flags "--compile-macro")
-
-    set(BACKEND "cjnative")
-    string(TOLOWER "${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND}" output_cj_lib_dir)
-    set(_stdx_dylib_dir "${CMAKE_BINARY_DIR}/lib/${output_cj_lib_dir}${SANITIZER_SUBPATH}")
-
-    if(NOT ("${CANGJIELIB_MODULE_NAME}" STREQUAL ""))
-        set(output_dir "${CANGJIE_LIB_DIR}/${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND}/${CANGJIELIB_MODULE_NAME}")
-    else()
-        set(output_dir "${CANGJIE_LIB_DIR}/${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND}")
-    endif()
-    if(NOT ("${CANGJIELIB_OUTPUT_DIR}" STREQUAL ""))
-        set(output_dir "${output_dir}/${CANGJIELIB_OUTPUT_DIR}")
-    endif()
-
-    if(NOT ("${CANGJIELIB_MODULE_NAME}" STREQUAL ""))
-        set(output_full_name "${CMAKE_BINARY_DIR}/${output_dir}/lib-macro_${CANGJIELIB_MODULE_NAME}.${CANGJIELIB_PACKAGE_NAME}")
-    else()
-        set(output_full_name "${CMAKE_BINARY_DIR}/${output_dir}/lib-macro_${CANGJIELIB_PACKAGE_NAME}")
-    endif()
-
-    set(COMPILE_CMD
-        ${cangjie_compiler_tool}
-        ${no_sub_pkg}
-        ${cangjie_compile_flags}
-        -p ${CANGJIELIB_SOURCE_DIR})
-    # Macro libraries are loaded by host cjc at compile time; never cross-compile them.
-    if(CANGJIELIB_LINK_LIBS)
-        list(APPEND COMPILE_CMD -L "${_stdx_dylib_dir}" ${CANGJIELIB_LINK_LIBS})
-    endif()
-
-    cj_resolve_depends(resolved_depends ${CANGJIELIB_DEPENDS})
-
-    # pre-process source files: optional explicit SOURCES (globs or paths relative to
-    # SOURCE_DIR); otherwise only top-level *.cj (subdirectories are not included).
-    if(CANGJIELIB_SOURCES)
-        set(source_files)
-        foreach(pattern IN LISTS CANGJIELIB_SOURCES)
-            if(pattern MATCHES "[*?]")
-                file(GLOB _cj CONFIGURE_DEPENDS ${CANGJIELIB_SOURCE_DIR}/${pattern})
-                list(APPEND source_files ${_cj})
-            else()
-                list(APPEND source_files ${CANGJIELIB_SOURCE_DIR}/${pattern})
-            endif()
-        endforeach()
-    else()
-        file(GLOB source_files CONFIGURE_DEPENDS ${CANGJIELIB_SOURCE_DIR}/*.cj)
-    endif()
-
-    if(NOT ("${CANGJIELIB_MODULE_NAME}" STREQUAL ""))
-        set(_macro_basename "lib-macro_${CANGJIELIB_MODULE_NAME}.${CANGJIELIB_PACKAGE_NAME}")
-    else()
-        set(_macro_basename "lib-macro_${CANGJIELIB_PACKAGE_NAME}")
-    endif()
-    if(CMAKE_HOST_WIN32)
-        set(_macro_host_suffix ".dll")
-    elseif(CMAKE_HOST_APPLE)
-        set(_macro_host_suffix ".dylib")
-    else()
-        set(_macro_host_suffix ".so")
-    endif()
-    set(_macro_so "${CMAKE_CURRENT_BINARY_DIR}/${_macro_basename}${_macro_host_suffix}")
-
-    # cjc --compile-macro links against stdx dylibs with @rpath install names but does not
-    # set LC_RPATH. On macOS, stage plugin.manager next to the macro and add @loader_path.
-    # Macros always use the host shared-library suffix.
-    set(_macro_suffixes "${_macro_host_suffix}")
-
-    set(_macro_candidates)
-    foreach(_macro_dir IN ITEMS "${CMAKE_CURRENT_BINARY_DIR}" "${CANGJIELIB_SOURCE_DIR}")
-        foreach(_macro_suffix IN LISTS _macro_suffixes)
-            list(APPEND _macro_candidates "${_macro_dir}/${_macro_basename}${_macro_suffix}")
-        endforeach()
-        list(APPEND _macro_candidates "${_macro_dir}/${_macro_basename}")
-    endforeach()
-
-    set(_macro_candidates_body "")
-    foreach(_macro_candidate IN LISTS _macro_candidates)
-        string(APPEND _macro_candidates_body "        \"${_macro_candidate}\"\n")
-    endforeach()
-
-    set(_copy_macro_runner "${CMAKE_CURRENT_BINARY_DIR}/copy_macro_${target_name}.cmake")
-    file(WRITE "${_copy_macro_runner}" "
-cmake_minimum_required(VERSION 3.16.5)
-function(_copy_macro_output)
-    set(_dest \"${output_full_name}\")
-    set(_candidates
-${_macro_candidates_body}    )
-    foreach(_candidate IN LISTS _candidates)
-        if(EXISTS \"\${_candidate}\")
-            execute_process(
-                COMMAND \"${CMAKE_COMMAND}\" -E copy_if_different \"\${_candidate}\" \"\${_dest}\"
-                RESULT_VARIABLE _copy_result)
-            if(NOT _copy_result EQUAL 0)
-                message(FATAL_ERROR \"Failed to copy '\${_candidate}' to '\${_dest}'\")
-            endif()
-            return()
-        endif()
-    endforeach()
-    message(FATAL_ERROR \"Macro library '${_macro_basename}' not found\")
-endfunction()
-_copy_macro_output()
-")
-
-    if(DARWIN AND CANGJIELIB_LINK_LIBS)
-        set(_plugin_manager_dylib "${_stdx_dylib_dir}/libstdx.plugin.manager${CMAKE_SHARED_LIBRARY_SUFFIX}")
-        set(_macro_rpath_runner "${CMAKE_CURRENT_BINARY_DIR}/macro_rpath_${target_name}.cmake")
-        file(WRITE "${_macro_rpath_runner}" "
-cmake_minimum_required(VERSION 3.16.5)
-execute_process(
-    COMMAND install_name_tool -add_rpath @loader_path \"${_macro_so}\"
-    ERROR_QUIET)
-")
-        add_custom_command(
-            OUTPUT ${output_full_name}
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_dir}
-            COMMAND ${CMAKE_COMMAND} -E env "CANGJIE_PATH=${CMAKE_BINARY_DIR}/modules/${output_cj_lib_dir}"  "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib"
-                    ${COMPILE_CMD}
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_plugin_manager_dylib}" "${CMAKE_CURRENT_BINARY_DIR}/"
-            COMMAND ${CMAKE_COMMAND} -P ${_macro_rpath_runner}
-            COMMAND ${CMAKE_COMMAND} -P ${_copy_macro_runner}
-            DEPENDS ${resolved_depends} ${source_files} ${CANGJIELIB_SOURCE_DIR}
-                ${_macro_rpath_runner} ${_copy_macro_runner}
-            COMMENT "Generating ${target_name}")
-    else()
-        add_custom_command(
-            OUTPUT ${output_full_name}
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_dir}
-            COMMAND ${CMAKE_COMMAND} -E env "CANGJIE_PATH=${CMAKE_BINARY_DIR}/modules/${output_cj_lib_dir}"  "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib"
-                    ${COMPILE_CMD}
-            COMMAND ${CMAKE_COMMAND} -P ${_copy_macro_runner}
-            DEPENDS ${resolved_depends} ${source_files} ${CANGJIELIB_SOURCE_DIR} ${_copy_macro_runner}
-            COMMENT "Generating ${target_name}")
-    endif()
-
-    add_custom_target(
-        ${target_name} ALL
-        DEPENDS ${output_full_name} ${CANGJIELIB_DEPENDS})
-    set_target_properties(${target_name} PROPERTIES CJ_OUTPUT_FILE ${output_full_name})
-
-    if(CANGJIE_CODEGEN_CJNATIVE_BACKEND AND CANGJIELIB_INSTALL)
-        string(TOLOWER ${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND} _macro_install_lib_dir)
-        set(_macro_install_lib_dir ${_macro_install_lib_dir}${SANITIZER_SUBPATH})
-        if(NOT ("${CANGJIELIB_MODULE_NAME}" STREQUAL ""))
-            set(_macro_install_name "lib-macro_${CANGJIELIB_MODULE_NAME}.${CANGJIELIB_PACKAGE_NAME}${_macro_host_suffix}")
-        else()
-            set(_macro_install_name "lib-macro_${CANGJIELIB_PACKAGE_NAME}${_macro_host_suffix}")
-        endif()
-        install(FILES ${output_full_name}
-            DESTINATION ${_macro_install_lib_dir}/dynamic/stdx
-            RENAME ${_macro_install_name})
-        install(FILES ${output_full_name}
-            DESTINATION ${_macro_install_lib_dir}/static/stdx
-            RENAME ${_macro_install_name})
-    endif()
-endfunction()
-
 function(add_cangjie_library target_name
 )
     set(options
@@ -241,7 +20,7 @@ function(add_cangjie_library target_name
         PACKAGE_NAME
         MODULE_NAME
         SOURCE_DIR)
-    set(multi_value_args SOURCES DEPENDS FFI COMPILE_LINK_LIBS)
+    set(multi_value_args SOURCES DEPENDS FFI)
     cmake_parse_arguments(
         CANGJIELIB
         "${options}"
@@ -249,21 +28,16 @@ function(add_cangjie_library target_name
         "${multi_value_args}"
         ${ARGN})
 
-    # pre-process source files: optional explicit SOURCES (globs or paths relative to
-    # SOURCE_DIR); otherwise only top-level *.cj (subdirectories are not included).
-    if(CANGJIELIB_SOURCES)
-        set(source_files)
-        foreach(pattern IN LISTS CANGJIELIB_SOURCES)
-            if(pattern MATCHES "[*?]")
-                file(GLOB _cj CONFIGURE_DEPENDS ${CANGJIELIB_SOURCE_DIR}/${pattern})
-                list(APPEND source_files ${_cj})
-            else()
-                list(APPEND source_files ${CANGJIELIB_SOURCE_DIR}/${pattern})
-            endif()
-        endforeach()
-    else()
-        file(GLOB source_files CONFIGURE_DEPENDS ${CANGJIELIB_SOURCE_DIR}/*.cj)
-    endif()
+    # The pre-process source files
+    set(source_files)
+    foreach(file ${CANGJIELIB_SOURCES})
+        get_filename_component(file_path ${file} PATH)
+        if(IS_ABSOLUTE "${file_path}")
+            list(APPEND source_files "${file}")
+        else()
+            list(APPEND source_files "${CANGJIELIB_SOURCE_DIR}/${file}")
+        endif()
+    endforeach()
 
     set(BACKEND)
     if(CANGJIELIB_IS_CJNATIVE_BACKEND)
@@ -377,19 +151,9 @@ function(add_cangjie_library target_name
         list(APPEND COMPILE_CMD "${build_args}")
     endforeach()
 
-    string(TOLOWER ${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND} output_cj_lib_dir)
-    if(CANGJIELIB_COMPILE_LINK_LIBS)
-        set(_compile_stdx_dylib_dir "${CMAKE_BINARY_DIR}/lib/${output_cj_lib_dir}${SANITIZER_SUBPATH}")
-        list(APPEND COMPILE_CMD
-            -L "${_compile_stdx_dylib_dir}"
-            -L "${CMAKE_BINARY_DIR}/modules/${output_cj_lib_dir}/stdx"
-            ${CANGJIELIB_COMPILE_LINK_LIBS})
-    endif()
-
     set(COMPILE_BC_CMD
         ${COMPILE_CMD}
         --lto=full
-        $<$<BOOL:${IOS}>:--experimental>
         ${output_argument}
         ${output_lto_bc_full_name})
     set(COMPILE_CMD ${COMPILE_CMD} ${output_argument} ${output_full_name})
@@ -411,52 +175,16 @@ function(add_cangjie_library target_name
     endif()
 
     set(ENV{LD_LIBRARY_PATH} $ENV{LD_LIBRARY_PATH}:${CMAKE_BINARY_DIR}/lib)
-
-    cj_resolve_depends(resolved_depends ${CANGJIELIB_DEPENDS})
-
-    set(_cj_lib_compile_env
-        "CANGJIE_PATH=${CMAKE_BINARY_DIR}/modules/${output_cj_lib_dir}"
-        "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib")
-    if(CANGJIELIB_COMPILE_LINK_LIBS)
-        set(_cj_stdx_dylib_dir "${CMAKE_BINARY_DIR}/lib/${output_cj_lib_dir}${SANITIZER_SUBPATH}")
-        set(_cj_runtime_lib_dir "$ENV{CANGJIE_HOME}/runtime/lib/${output_cj_lib_dir}${SANITIZER_SUBPATH}")
-        if(APPLE)
-            list(APPEND _cj_lib_compile_env
-                "DYLD_LIBRARY_PATH=${_cj_stdx_dylib_dir}:${_cj_runtime_lib_dir}:$ENV{DYLD_LIBRARY_PATH}")
-        else()
-            list(APPEND _cj_lib_compile_env
-                "LD_LIBRARY_PATH=${_cj_stdx_dylib_dir}:${_cj_runtime_lib_dir}:$ENV{LD_LIBRARY_PATH}")
-        endif()
-    endif()
-
+    string(TOLOWER ${TARGET_TRIPLE_DIRECTORY_PREFIX}_${BACKEND} output_cj_lib_dir)
     if(NOT CMAKE_BUILD_STAGE STREQUAL "postBuild")
-        if(CANGJIELIB_COMPILE_LINK_LIBS AND APPLE)
-            set(_cj_plugin_manager_dylib
-                "${CMAKE_BINARY_DIR}/lib/${output_cj_lib_dir}${SANITIZER_SUBPATH}/libstdx.plugin.manager${CMAKE_SHARED_LIBRARY_SUFFIX}")
-            add_custom_command(
-                OUTPUT ${output_full_name}
-                COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_dir}
-                COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                    "${_cj_plugin_manager_dylib}" "${CMAKE_CURRENT_BINARY_DIR}/"
-                COMMAND ${CMAKE_COMMAND} -E env ${_cj_lib_compile_env}
-                        ${COMPILE_CMD}
-                DEPENDS ${resolved_depends} ${source_files} ${CANGJIELIB_SOURCE_DIR}
-                COMMENT "Generating ${target_name}")
-        else()
-            add_custom_command(
-                OUTPUT ${output_full_name}
-                COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_dir}
-                COMMAND ${CMAKE_COMMAND} -E env ${_cj_lib_compile_env}
-                        ${COMPILE_CMD}
-                DEPENDS ${resolved_depends} ${source_files} ${CANGJIELIB_SOURCE_DIR}
-                COMMENT "Generating ${target_name}")
-        endif()
-
         add_custom_target(
             ${target_name} ALL
-            DEPENDS ${output_full_name} ${CANGJIELIB_DEPENDS})
-        
-        set_target_properties(${target_name} PROPERTIES CJ_OUTPUT_FILE ${output_full_name})
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_dir}
+            COMMAND ${CMAKE_COMMAND} -E env "CANGJIE_PATH=${CMAKE_BINARY_DIR}/modules/${output_cj_lib_dir}"  "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib"
+                    ${COMPILE_CMD}
+            BYPRODUCTS ${output_full_name}
+            DEPENDS ${CANGJIELIB_DEPENDS} ${CANGJIELIB_SOURCE_DIR}
+            COMMENT "Generating ${target_name}")
     endif()
     if(CMAKE_BUILD_STAGE STREQUAL "postBuild")
         set(bc_depends ${CANGJIELIB_DEPENDS} ${CANGJIELIB_SOURCE_DIR})
@@ -471,35 +199,18 @@ function(add_cangjie_library target_name
     endif()
     if(CANGJIE_CODEGEN_CJNATIVE_BACKEND
        AND NOT WIN32
-       AND (NOT DARWIN OR IOS))
-        if(CMAKE_BUILD_STAGE STREQUAL "postBuild")
-            add_custom_target(
-                ${target_name}_bc ALL
-                COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_bc_dir}
-                COMMAND ${CMAKE_COMMAND} -E env "CANGJIE_PATH=${bc_cangjie_path}" "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib"
-                        ${COMPILE_BC_CMD}
-                BYPRODUCTS ${output_lto_bc_full_name}
-                # The ${target_name}_bc depends on ${target_name} so they will not run simultaneously. <target> and <target>_bc
-                # compile the same package, which means they may write the same bc cache file. Running simultaneously
-                # may cause IO error on windows in some cases.
-                DEPENDS ${bc_depends}
-                COMMENT "Generating ${target_name}_bc")
-        else()
-            add_custom_command(
-                OUTPUT ${output_lto_bc_full_name}
-                COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_bc_dir}
-                COMMAND ${CMAKE_COMMAND} -E env ${_cj_lib_compile_env}
-                        ${COMPILE_BC_CMD}
-                # ${target_name}_bc depends on ${target_name} so they will not run simultaneously. <target> and <target>_bc
-                # compile the same package, which means they may write the same bc cache file. Running simultaneously
-                # may cause IO error on windows in some cases.
-                DEPENDS ${target_name} ${bc_depends}
-                COMMENT "Generating ${target_name}_bc")
-
-            add_custom_target(
-                ${target_name}_bc ALL
-                DEPENDS ${output_lto_bc_full_name})
-        endif()
+       AND NOT DARWIN)
+        add_custom_target(
+            ${target_name}_bc ALL
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${output_bc_dir}
+            COMMAND ${CMAKE_COMMAND} -E env "CANGJIE_PATH=${bc_cangjie_path}" "LIBRARY_PATH=${CMAKE_BINARY_DIR}/lib"
+                     ${COMPILE_BC_CMD}
+            BYPRODUCTS ${output_lto_bc_full_name}
+            # The ${target_name}_bc depends on ${target_name} so they will not run simultaneously. <target> and <target>_bc
+            # compile the same package, which means they may write the same bc cache file. Running simultaneously
+            # may cause IO error on windows in some cases.
+            DEPENDS ${bc_depends}
+            COMMENT "Generating ${target_name}_bc")
     endif()
 
     if(NOT CMAKE_BUILD_STAGE STREQUAL "postBuild")
@@ -560,7 +271,7 @@ function(add_cangjie_library target_name
 
     if(CANGJIE_CODEGEN_CJNATIVE_BACKEND
        AND NOT WIN32
-       AND (NOT DARWIN OR IOS))
+       AND NOT DARWIN)
         list(APPEND install_files ${output_lto_bc_full_name})
     endif()
     if(CANGJIE_CODEGEN_CJNATIVE_BACKEND)

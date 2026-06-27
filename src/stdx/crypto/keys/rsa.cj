@@ -291,7 +291,7 @@ unsafe func generateRSA(bits: Int32, e: BigInt) {
         if (ret != 1) {
             throw CryptoException("Set RSA bits error.")
         }
-        exp = bin2bn(binPtr.pointer, Int32(e.toBytes().size), exp)
+        exp = bin2bn(binPtr.pointer, e.toBytes().size, exp)
         if (exp.isNull()) {
             throw CryptoException("Set RSA public exponent error.")
         }
@@ -379,14 +379,6 @@ func loadPrivateKey(id: Int32, der: Array<Byte>) {
             if (pkey.isNull()) {
                 throw CryptoException("Load private key error.")
             }
-            if (readPtr.read().toUIntNative() != derHandle.pointer.toUIntNative() + UIntNative(der.size)) {
-                keyFree(pkey)
-                throw CryptoException("Load private key error.")
-            }
-            if (!keyTypeCheck(id, pkey)) {
-                keyFree(pkey)
-                throw CryptoException("Private key type error.")
-            }
         } finally {
             LibC.free(readPtr)
             releaseArrayRawData(derHandle)
@@ -411,10 +403,6 @@ func loadPublicKey(id: Int32, der: Array<Byte>) {
             if (pkey.isNull()) {
                 throw CryptoException("Load PublicKey error.")
             }
-            if (readPtr.read().toUIntNative() != derHandle.pointer.toUIntNative() + UIntNative(der.size)) {
-                keyFree(pkey)
-                throw CryptoException("Load PublicKey error.")
-            }
             if (!keyTypeCheck(id, pkey)) {
                 keyFree(pkey)
                 throw CryptoException("Public key type error.")
@@ -428,17 +416,11 @@ func loadPublicKey(id: Int32, der: Array<Byte>) {
 }
 
 func keyTypeCheck(id: Int32, pkey: CPointer<UInt64>) {
-    let pkeyId = getPkeyId(pkey)
-    if (id == pkeyId) {
-        return true
+    var baseId = getBaseId(pkey)
+    return match {
+        case baseId == id => true
+        case _ => false
     }
-    // if id is sm2 and getPkeyId return -1(find Provider Key failed) need check name again
-    if (pkeyId == -1 && id == NID_sm2) {
-        if (pkeyIs(pkey, "SM2")) { // SM2 is type name
-            return true
-        }
-    }
-    false
 }
 
 func getDigest(hash: Digest) {
@@ -455,48 +437,35 @@ func getDigest(hash: Digest) {
     return md
 }
 
-func signWithPadding(
-    ctx: EVPKEYCTX,
-    pkey: CPointer<UInt64>,
-    hash: Digest,
-    data: Array<Byte>,
-    padding: Int32,
-    saltLen: ?Int32
-) {
+func signPKCS1(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, hash: Digest, data: Array<Byte>) {
     unsafe {
         var rsaSize = Int64(getSize(pkey))
-        var sig: Array<UInt8> = Array<UInt8>(rsaSize, repeat: 0)
+        var sig: Array<UInt8> = Array<UInt8>(Int64(rsaSize), repeat: 0)
         let sigHandle: CPointerHandle<Byte> = acquireArrayRawData(sig)
         let dataHandle: CPointerHandle<Byte> = acquireArrayRawData(data)
-        try (sizePtr = LibC.malloc<UIntNative>().asResource()) {
+        try (sizePtr = LibC.malloc<Int64>().asResource()) {
             if (sizePtr.value.isNull()) {
                 throw CryptoException("Sign init error, malloc failed.")
             }
 
-            sizePtr.value.write(UIntNative(rsaSize))
-            if (signInit(ctx.ptr) <= 0) {
+            sizePtr.value.write(rsaSize)
+            var ret = signInit(ctx.ptr)
+            if (ret <= 0) {
                 throw CryptoException("Sign init error.")
             }
-
-            if (setRSAPadding(ctx.ptr, padding) <= 0) {
+            ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING)
+            if (ret <= 0) {
                 throw CryptoException("Set rsa padding error.")
             }
-
-            if (setSignatureMD(ctx.ptr, getDigest(hash)) <= 0) {
+            ret = setSignatureMD(ctx.ptr, getDigest(hash))
+            if (ret <= 0) {
                 throw CryptoException("Set signature md error.")
             }
-
-            if (let Some(len) <- saltLen) {
-                if (setRSAPssSaltLen(ctx.ptr, len) <= 0) {
-                    throw CryptoException("Set rsa pss saltlen error.")
-                }
-            }
-
-            let ret = sign(ctx.ptr, sigHandle.pointer, sizePtr.value, dataHandle.pointer, UIntNative(data.size))
-            if (ret != 1 || sizePtr.value.read() > UIntNative(rsaSize)) {
+            ret = sign(ctx.ptr, sigHandle.pointer, sizePtr.value, dataHandle.pointer, data.size)
+            if (ret != 1 || sizePtr.value.read() > rsaSize) {
                 throw CryptoException("Sign error.")
             }
-            rsaSize = Int64(sizePtr.value.read())
+            rsaSize = sizePtr.value.read()
         } finally {
             releaseArrayRawData(sigHandle)
             releaseArrayRawData(dataHandle)
@@ -505,22 +474,48 @@ func signWithPadding(
     }
 }
 
-func signPKCS1(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, hash: Digest, data: Array<Byte>) {
-    signWithPadding(ctx, pkey, hash, data, RSA_PKCS1_PADDING, None<Int32>)
-}
-
 func signPSS(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, hash: Digest, data: Array<Byte>, saltLen: Int32) {
-    signWithPadding(ctx, pkey, hash, data, RSA_PKCS1_PSS_PADDING, Some(saltLen))
+    unsafe {
+        var rsaSize = Int64(getSize(pkey))
+        var sig: Array<UInt8> = Array<UInt8>(Int64(rsaSize), repeat: 0)
+        let sigHandle: CPointerHandle<Byte> = acquireArrayRawData(sig)
+        let dataHandle: CPointerHandle<Byte> = acquireArrayRawData(data)
+        try (sizePtr = LibC.malloc<Int64>().asResource()) {
+            if (sizePtr.value.isNull()) {
+                throw CryptoException("Sign init error, malloc failed.")
+            }
+
+            sizePtr.value.write(rsaSize)
+            var ret = signInit(ctx.ptr)
+            if (ret <= 0) {
+                throw CryptoException("Sign init error.")
+            }
+            ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PSS_PADDING)
+            if (ret <= 0) {
+                throw CryptoException("Set rsa padding error.")
+            }
+            ret = setSignatureMD(ctx.ptr, getDigest(hash))
+            if (ret <= 0) {
+                throw CryptoException("Set signature md error.")
+            }
+            ret = setRSAPssSaltLen(ctx.ptr, saltLen)
+            if (ret <= 0) {
+                throw CryptoException("Set rsa pss saltlen error.")
+            }
+            ret = sign(ctx.ptr, sigHandle.pointer, sizePtr.value, dataHandle.pointer, data.size)
+            if (ret != 1 || sizePtr.value.read() > rsaSize) {
+                throw CryptoException("Sign error.")
+            }
+            rsaSize = sizePtr.value.read()
+        } finally {
+            releaseArrayRawData(sigHandle)
+            releaseArrayRawData(dataHandle)
+        }
+        sig[0..rsaSize]
+    }
 }
 
-func verifyWithPadding(
-    ctx: EVPKEYCTX,
-    hash: Digest,
-    data: Array<Byte>,
-    sig: Array<Byte>,
-    padding: Int32,
-    saltLen: ?Int32
-) {
+func verifyPKCS1(ctx: EVPKEYCTX, hash: Digest, data: Array<Byte>, sig: Array<Byte>) {
     unsafe {
         let sigHandle: CPointerHandle<Byte> = acquireArrayRawData(sig)
         let dataHandle: CPointerHandle<Byte> = acquireArrayRawData(data)
@@ -530,7 +525,7 @@ func verifyWithPadding(
             if (ret <= 0) {
                 throw CryptoException("Verify init error.")
             }
-            ret = setRSAPadding(ctx.ptr, padding)
+            ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING)
             if (ret <= 0) {
                 throw CryptoException("Set rsa padding error.")
             }
@@ -538,13 +533,7 @@ func verifyWithPadding(
             if (ret <= 0) {
                 throw CryptoException("Set signature md error.")
             }
-            if (let Some(len) <- saltLen) {
-                ret = setRSAPssSaltLen(ctx.ptr, len)
-                if (ret <= 0) {
-                    throw CryptoException("Set rsa pss saltlen error.")
-                }
-            }
-            result = verify(ctx.ptr, sigHandle.pointer, UIntNative(sig.size), dataHandle.pointer, UIntNative(data.size))
+            result = verify(ctx.ptr, sigHandle.pointer, sig.size, dataHandle.pointer, data.size)
         } finally {
             releaseArrayRawData(sigHandle)
             releaseArrayRawData(dataHandle)
@@ -557,10 +546,6 @@ func verifyWithPadding(
     }
 }
 
-func verifyPKCS1(ctx: EVPKEYCTX, hash: Digest, data: Array<Byte>, sig: Array<Byte>) {
-    verifyWithPadding(ctx, hash, data, sig, RSA_PKCS1_PADDING, None<Int32>)
-}
-
 func verifyPSS(
     ctx: EVPKEYCTX,
     hash: Digest,
@@ -568,7 +553,38 @@ func verifyPSS(
     sig: Array<Byte>,
     saltLen: Int32
 ) {
-    verifyWithPadding(ctx, hash, data, sig, RSA_PKCS1_PSS_PADDING, Some(saltLen))
+    unsafe {
+        let sigHandle: CPointerHandle<Byte> = acquireArrayRawData(sig)
+        let dataHandle: CPointerHandle<Byte> = acquireArrayRawData(data)
+        var result: Int32 = 0
+        try {
+            var ret = verifyInit(ctx.ptr)
+            if (ret <= 0) {
+                throw CryptoException("Verify init error.")
+            }
+            ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PSS_PADDING)
+            if (ret <= 0) {
+                throw CryptoException("Set rsa padding error.")
+            }
+            ret = setSignatureMD(ctx.ptr, getDigest(hash))
+            if (ret <= 0) {
+                throw CryptoException("Set signature md error.")
+            }
+            ret = setRSAPssSaltLen(ctx.ptr, saltLen)
+            if (ret <= 0) {
+                throw CryptoException("Set rsa pss saltlen error.")
+            }
+            result = verify(ctx.ptr, sigHandle.pointer, sig.size, dataHandle.pointer, data.size)
+        } finally {
+            releaseArrayRawData(sigHandle)
+            releaseArrayRawData(dataHandle)
+        }
+        if (result != 1) {
+            return false
+        } else {
+            return true
+        }
+    }
 }
 
 unsafe func encryptPKCS1(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, input: InputStream, output: OutputStream) {
@@ -581,29 +597,29 @@ unsafe func encryptPKCS1(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, input: InputStr
     var writebuff = Array<Byte>(Int64(keySize), repeat: 0)
     var inBlock: CPointerHandle<Byte> = acquireArrayRawData(readbuff)
     var outBlock: CPointerHandle<Byte> = acquireArrayRawData(writebuff)
-    try (outlenPtr = LibC.malloc<UIntNative>().asResource()) {
+    try (outlenPtr = LibC.malloc<Int64>().asResource()) {
         if (outlenPtr.value.isNull()) {
             throw CryptoException("Encrypt init error, malloc failed.")
         }
 
-        if (encryInit(ctx.ptr) <= 0) {
+        var ret = encryInit(ctx.ptr)
+        if (ret <= 0) {
             throw CryptoException("Encrypt init error.")
         }
-
-        if (setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING) <= 0) {
+        ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING)
+        if (ret <= 0) {
             throw CryptoException("Set rsa padding type error.")
         }
-
-        var inLength = UIntNative(input.read(readbuff))
+        var inLen = input.read(readbuff)
         do {
-            outlenPtr.value.write(UIntNative(keySize))
-            let ret = encrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLength)
-            if (ret != 1 || outlenPtr.value.read() > UIntNative(keySize)) {
+            outlenPtr.value.write(Int64(keySize))
+            ret = encrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLen)
+            if (ret != 1 || outlenPtr.value.read() > Int64(keySize)) {
                 throw CryptoException("Encrypt error.")
             }
-            output.write(writebuff[..Int64(outlenPtr.value.read())])
-            inLength = UIntNative(input.read(readbuff))
-        } while (inLength > 0)
+            output.write(writebuff[..outlenPtr.value.read()])
+            inLen = input.read(readbuff)
+        } while (inLen > 0)
     } finally {
         releaseArrayRawData(inBlock)
         releaseArrayRawData(outBlock)
@@ -628,32 +644,32 @@ unsafe func encryptOAEP(
     var writebuff = Array<Byte>(Int64(keySize), repeat: 0)
     var inBlock: CPointerHandle<Byte> = acquireArrayRawData(readbuff)
     var outBlock: CPointerHandle<Byte> = acquireArrayRawData(writebuff)
-    try (outlenPtr = LibC.malloc<UIntNative>().asResource(), lablePtr = LibC.mallocCString(label).asResource()) {
+    try (outlenPtr = LibC.malloc<Int64>().asResource(), lablePtr = LibC.mallocCString(label).asResource()) {
         if (outlenPtr.value.isNull() || lablePtr.value.isNull()) {
             throw CryptoException("Encrypt init error, malloc failed.")
         }
 
-        if (encryInit(ctx.ptr) <= 0) {
+        var ret = encryInit(ctx.ptr)
+        if (ret <= 0) {
             throw CryptoException("Encrypt init error.")
         }
-
-        if (setRSAPadding(ctx.ptr, RSA_PKCS1_OAEP_PADDING) <= 0) {
+        ret = setRSAPadding(ctx.ptr, RSA_PKCS1_OAEP_PADDING)
+        if (ret <= 0) {
             throw CryptoException("Set rsa padding type error.")
         }
-
-        var ret = keysOAEPSetting(ctx.ptr, lablePtr.value, label.size, getDigest(hash), getDigest(mgfHash))
+        ret = keysOAEPSetting(ctx.ptr, lablePtr.value, getDigest(hash), getDigest(mgfHash))
         if (ret == -1) {
             throw CryptoException("Set rsa OAEP option error.")
         }
-        var inLen = UIntNative(input.read(readbuff))
+        var inLen = input.read(readbuff)
         do {
-            outlenPtr.value.write(UIntNative(keySize))
+            outlenPtr.value.write(Int64(keySize))
             ret = encrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLen)
-            if (ret != 1 || outlenPtr.value.read() > UIntNative(keySize)) {
+            if (ret != 1 || outlenPtr.value.read() > Int64(keySize)) {
                 throw CryptoException("Encrypt error.")
             }
-            output.write(writebuff[..Int64(outlenPtr.value.read())])
-            inLen = UIntNative(input.read(readbuff))
+            output.write(writebuff[..outlenPtr.value.read()])
+            inLen = input.read(readbuff)
         } while (inLen > 0)
     } finally {
         releaseArrayRawData(inBlock)
@@ -668,32 +684,33 @@ unsafe func decryptPKCS1(ctx: EVPKEYCTX, pkey: CPointer<UInt64>, input: InputStr
     var writebuff = Array<Byte>(Int64(keySize), repeat: 0)
     var inBlock: CPointerHandle<Byte> = acquireArrayRawData(readbuff)
     var outBlock: CPointerHandle<Byte> = acquireArrayRawData(writebuff)
-    try (outlenPtr = LibC.malloc<UIntNative>().asResource()) {
+    try (outlenPtr = LibC.malloc<Int64>().asResource()) {
         if (outlenPtr.value.isNull()) {
             throw CryptoException("Decrypt init error, malloc failed.")
         }
 
-        if (decryptInit(ctx.ptr) <= 0) {
+        var ret = decryptInit(ctx.ptr)
+        if (ret <= 0) {
             throw CryptoException("Decrypt init error.")
         }
-
-        if (setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING) <= 0) {
+        ret = setRSAPadding(ctx.ptr, RSA_PKCS1_PADDING)
+        if (ret <= 0) {
             throw CryptoException("Set rsa padding error.")
         }
 
-        var inLen = UIntNative(input.read(readbuff))
+        var inLen = input.read(readbuff)
         while (inLen > 0) {
-            outlenPtr.value.write(UIntNative(keySize))
-            let ret = decrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLen)
-            if (ret != 1 || outlenPtr.value.read() > UIntNative(keySize)) {
+            outlenPtr.value.write(Int64(keySize))
+            ret = decrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLen)
+            if (ret != 1 || outlenPtr.value.read() > Int64(keySize)) {
                 throw CryptoException("Decrypt error.")
             }
-            output.write(writebuff[..Int64(outlenPtr.value.read())])
-            inLen = UIntNative(input.read(readbuff))
+            output.write(writebuff[..outlenPtr.value.read()])
+            inLen = input.read(readbuff)
         }
     } finally {
-        releaseArrayRawData(outBlock)
         releaseArrayRawData(inBlock)
+        releaseArrayRawData(outBlock)
     }
 }
 
@@ -712,7 +729,7 @@ unsafe func decryptOAEP(
     var writebuff = Array<Byte>(Int64(keySize), repeat: 0)
     var inBlock: CPointerHandle<Byte> = acquireArrayRawData(readbuff)
     var outBlock: CPointerHandle<Byte> = acquireArrayRawData(writebuff)
-    try (outlenPtr = LibC.malloc<UIntNative>().asResource(), lablePtr = LibC.mallocCString(label).asResource()) {
+    try (outlenPtr = LibC.malloc<Int64>().asResource(), lablePtr = LibC.mallocCString(label).asResource()) {
         if (outlenPtr.value.isNull() || lablePtr.value.isNull()) {
             throw CryptoException("Decrypt init error, malloc failed.")
         }
@@ -725,19 +742,19 @@ unsafe func decryptOAEP(
         if (ret <= 0) {
             throw CryptoException("Set rsa padding type error.")
         }
-        ret = keysOAEPSetting(ctx.ptr, lablePtr.value, label.size, getDigest(hash), getDigest(mgfHash))
+        ret = keysOAEPSetting(ctx.ptr, lablePtr.value, getDigest(hash), getDigest(mgfHash))
         if (ret == -1) {
             throw CryptoException("Set rsa OAEP option error.")
         }
-        var inLen = UIntNative(input.read(readbuff))
+        var inLen = input.read(readbuff)
         while (inLen > 0) {
-            outlenPtr.value.write(UIntNative(keySize))
+            outlenPtr.value.write(Int64(keySize))
             ret = decrypt(ctx.ptr, outBlock.pointer, outlenPtr.value, inBlock.pointer, inLen)
-            if (ret != 1 || outlenPtr.value.read() > UIntNative(keySize)) {
+            if (ret != 1 || outlenPtr.value.read() > Int64(keySize)) {
                 throw CryptoException("Decrypt error.")
             }
-            output.write(writebuff[..Int64(outlenPtr.value.read())])
-            inLen = UIntNative(input.read(readbuff))
+            output.write(writebuff[..outlenPtr.value.read()])
+            inLen = input.read(readbuff)
         }
     } finally {
         releaseArrayRawData(inBlock)

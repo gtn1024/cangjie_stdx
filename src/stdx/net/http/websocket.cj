@@ -96,7 +96,7 @@ public class WebSocket {
         synchronized(readMutex) {
             // read 16 bits
             let bytes = Array<UInt8>(2, repeat: 0)
-            readExact(bytes, "frame header")
+            conn.readRaw(bytes)
             frame = toWebSocketFrameFromFirstTwoBytes(bytes)
 
             // client --> server  must      mask
@@ -128,7 +128,7 @@ public class WebSocket {
 
             // read masking-key
             if (frame.mask) {
-                readExact(frame.maskingKey, "masking key")
+                conn.readRaw(frame.maskingKey)
             }
 
             // control frames cannot be fragmented and must have
@@ -150,13 +150,6 @@ public class WebSocket {
         return frame
     }
 
-    private func readExact(byteArray: Array<UInt8>, fieldName: String): Unit {
-        let len = conn.readRaw(byteArray)
-        if (len != byteArray.size) {
-            throw ConnectionException("Connection closed while reading websocket ${fieldName}.")
-        }
-    }
-
     private func updatePayloadLen(frame: WebSocketFrame): Unit {
         // read extended payload length.
         // match 7 bit payload len
@@ -166,18 +159,14 @@ public class WebSocket {
             // RFC 6455 5.2.
             case 126 =>
                 let extendedPayloadLength = Array<UInt8>(2, repeat: 0)
-                readExact(extendedPayloadLength, "extended payload length")
+                conn.readRaw(extendedPayloadLength)
                 frame.payloadLength = toInt64(extendedPayloadLength)
             // if 127, the following 8 bytes interpreted as a
             // 64-bit unsigned integer are the payload length.
             // RFC 6455 5.2.
             case 127 =>
                 let extendedPayloadLength = Array<UInt8>(8, repeat: 0)
-                readExact(extendedPayloadLength, "extended payload length")
-                if ((extendedPayloadLength[0] & 0x80) != 0) {
-                    failTheWebSocketConnection(WebSocketStatusCode.PROTOCOL_ERROR,
-                        "the most significant bit of extended payload length must be 0")
-                }
+                conn.readRaw(extendedPayloadLength)
                 frame.payloadLength = toInt64(extendedPayloadLength)
             case _ => frame.payloadLength = Int64(frame.payloadLen)
         }
@@ -187,7 +176,7 @@ public class WebSocket {
         if (frame.payloadLength != 0) {
             checkFramePayloadLimit(frame.payloadLength)
             let payloadData = Array<UInt8>(frame.payloadLength, repeat: 0)
-            readExact(payloadData, "payload")
+            conn.readRaw(payloadData)
             // server must remove masking for data frames received from a client.
             frame._payload = if (!isClient) {
                 maskOrUnmask(frame.maskingKey, payloadData)
@@ -742,11 +731,7 @@ func parseUpgradeRequestCommon(ctx: HttpContext, origins: ArrayList<String>, sub
     // an Origin header field in the client's handshake indicates the origin of the script establishing the connection.
     // the server may use this information as part of a determination of whether to accept the incoming connection.
     // if the server does not validate the origin (origins.isEmpty() == true), it will accept connections from anywhere.
-    if (origins.isEmpty()) {
-        httpLogWarn(mutexLogger(), "[WebSocket#upgradeFromServer] No origin restrictions configured. " +
-            "This enables Cross-Site WebSocket Hijacking (CSWSH) vulnerability. " +
-            "Consider setting allowed origins explicitly.")
-    } else {
+    if (!origins.isEmpty()) {
         let originValues = ctx.request.headers.getInternal("origin") ?? responseAndThrows(ctx, // cjlint-ignore !G.EXP.03
             HttpStatusCode.STATUS_FORBIDDEN, "the upgrade request lacks Origin field")
         if (!originValues.isSingle() || !origins.contains(originValues.single)) {
@@ -942,7 +927,7 @@ func toInt64(bytes: Array<UInt8>): Int64 {
         int = int << 8
         int = int | Int64(byte)
     }
-    return int
+    return int & 0X7FFF_FFFF_FFFF_FFFF
 }
 
 func toUInt16(bytes: Array<UInt8>): UInt16 {

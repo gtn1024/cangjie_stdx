@@ -19,26 +19,10 @@ const HIGH_3_UInt8: UInt8 = 0b11100000 // 0xe0
 const HIGH_4_UInt8: UInt8 = 0b11110000 // 0xf0
 const HIGH_5_UInt8: UInt8 = 0b11111000 // 0xf8
 const HIGH_6_UInt8: UInt8 = 0b11111100 // 0xfc
-const MAX_JSON_STREAM_STRING_BUFFER_SIZE: Int64 = 32 * 1024 * 1024
-
-func ensureFiniteJsonFloat(value: Float64): Float64 {
-    if (value.isNaN() || value.isInf()) {
-        throw IllegalStateException("Invalid float detected.")
-    }
-    return value
-}
-
-func isHighSurrogate(num: UInt32): Bool {
-    return num >= 0xD800u32 && num <= 0xDBFFu32 // UTF-16 high-surrogate range: D800..DBFF.
-}
-
-func isLowSurrogate(num: UInt32): Bool {
-    return num >= 0xDC00u32 && num <= 0xDFFFu32 // UTF-16 low-surrogate range: DC00..DFFF.
-}
 
 public class JsonReader {
     let inputStream: InputStream // the input stream
-    let buffer: Array<Byte> = Array<Byte>(8192, repeat: 0)
+    let buffer: Array<Byte> = Array<Byte>(1024, repeat: 0)
     let stacks = JsonStateStack() // a stack of json types(object/array)
     let stringBuffer: StringBuffer = StringBuffer() // a buffer for readed string
 
@@ -74,19 +58,15 @@ public class JsonReader {
                 case 2 => peeked = PEEK_STATE_VALUE /* JsonStateStack.JSON_ARRAY */
                 case _ => ()
             }
-        } else if (nextByte == b']' && stacks.top == JsonStateStack.JSON_ARRAY) {
-            peeked = PEEK_STATE_ARRAY_END
-        } else if (nextByte == b'}' && stacks.top == JsonStateStack.JSON_OBJECT) {
-            peeked = PEEK_STATE_OBJECT_END
         } else {
-            if (nextByte != b']' && nextByte != b'}') {
-                match (stacks.top) {
+            if( nextByte != b']' && nextByte != b'}'){
+                 match (stacks.top) {
                     case 1 where peeked != PEEK_STATE_NAME => throw IllegalStateException("Commas are required to separate values in arrays and object members.")// json object
                     case 2 where peeked != PEEK_STATE_VALUE => throw IllegalStateException("Commas are required to separate values in arrays and object members.") // json array
                     case _ => () // top level value
                 }
             }
-            peeked = PEEK_STATE_NONE
+            peeked = PEEK_STATE_NONE           
         }
 
         return res
@@ -325,8 +305,7 @@ public class JsonReader {
      */
     func afterRead(): Unit {
         // if next character is a comma, it means it's not a end of object/array
-        let nextByte = tryNextNonJsonWhitespace()
-        if (nextByte == b',') {
+        if (tryNextNonJsonWhitespace() == b',') {
             index++
             availLen--
             match (stacks.top) {
@@ -334,12 +313,6 @@ public class JsonReader {
                 case 2 => return peeked = PEEK_STATE_VALUE /* JsonStateStack.JSON_ARRAY */
                 case _ => ()
             }
-        } else if (nextByte == b']' && stacks.top == JsonStateStack.JSON_ARRAY) {
-            peeked = PEEK_STATE_ARRAY_END
-            return
-        } else if (nextByte == b'}' && stacks.top == JsonStateStack.JSON_OBJECT) {
-            peeked = PEEK_STATE_OBJECT_END
-            return
         }
         peeked = PEEK_STATE_NONE
     }
@@ -451,15 +424,10 @@ public class JsonReader {
                     let byte6 = readNextHexNum()
                     let byte7 = readNextHexNum()
                     let byte8 = readNextHexNum()
-                    let rawNum1 = (byteToUint(byte1) << 12) + (byteToUint(byte2) << 8) + (byteToUint(byte3) << 4) +
-                        byteToUint(byte4)
-                    let rawNum2 = (byteToUint(byte5) << 12) + (byteToUint(byte6) << 8) + (byteToUint(byte7) << 4) +
-                        byteToUint(byte8)
-                    if (!isHighSurrogate(rawNum1) || !isLowSurrogate(rawNum2)) {
-                        throw IllegalStateException("Illegal escape character.")
-                    }
-                    let num1 = rawNum1 & 0b0000001111111111
-                    let num2 = rawNum2 & 0b0000001111111111
+                    let num1 = ((byteToUint(byte1) << 12) + (byteToUint(byte2) << 8) + (byteToUint(byte3) << 4) +
+                        byteToUint(byte4)) & 0b0000001111111111
+                    let num2 = ((byteToUint(byte5) << 12) + (byteToUint(byte6) << 8) + (byteToUint(byte7) << 4) +
+                        byteToUint(byte8)) & 0b0000001111111111
                     let ch = Rune(((num1 << 10) | num2) + 0x10000)
                     charToByteArr(UInt32(ch))
                 }
@@ -488,8 +456,21 @@ public class JsonReader {
             stringBuffer.append(UInt8(((ch >> SHIFT_6) & LOW_6_MASK) | HIGH_1_MASK))
             stringBuffer.append(UInt8((ch & LOW_6_MASK) | HIGH_1_MASK))
             return 0
+        } else if (ch <= UTF8_5_MAX) {
+            stringBuffer.append(UInt8(((ch >> SHIFT_24) & LOW_2_MASK) | HIGH_5_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_18) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_12) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_6) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8((ch & LOW_6_MASK) | HIGH_1_MASK))
+            return 0
         } else {
-            throw IllegalStateException("Maximum of 4 bytes allowed for UTF-8.")
+            stringBuffer.append(UInt8(((ch >> SHIFT_30) & LOW_1_MASK) | HIGH_6_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_24) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_18) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_12) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8(((ch >> SHIFT_6) & LOW_6_MASK) | HIGH_1_MASK))
+            stringBuffer.append(UInt8((ch & LOW_6_MASK) | HIGH_1_MASK))
+            return 0
         }
     }
 
@@ -710,20 +691,8 @@ public class JsonReader {
     }
 
     func skipArray() {
-        skipSymmetrySegment(start: b'[', end: b']')
-    }
-
-    func skipObject() {
-        skipSymmetrySegment(start: b'{', end: b'}')
-    }
-
-    func skipSymmetrySegment(start!: Byte, end!: Byte) {
         let depth = stacks.depth
-        if (start == b'[') {
-            startArray()
-        } else {
-            startObject()
-        }
+        startArray()
         var inString = false
         while (true) {
             let nextByte = readNext()
@@ -750,9 +719,6 @@ public class JsonReader {
                     if (stacks.top == JsonStateStack.JSON_OBJECT) {
                         stacks.pop()
                         if (stacks.depth == depth) {
-                            if (nextByte == end) {
-                                return
-                            }
                             throw IllegalStateException("Failed to skip.")
                         }
                         continue
@@ -765,9 +731,57 @@ public class JsonReader {
                     if (stacks.top == JsonStateStack.JSON_ARRAY) {
                         stacks.pop()
                         if (stacks.depth == depth) {
-                            if (nextByte == end) {
-                                return
-                            }
+                            return
+                        }
+                        continue
+                    }
+                    throw IllegalStateException("Failed to skip.")
+                case _ => ()
+            }
+        }
+    }
+
+    func skipObject() {
+        let depth = stacks.depth
+        startObject()
+        var inString = false
+        while (true) {
+            let nextByte = readNext()
+            match (nextByte) {
+                case b'\\' =>
+                    if (inString) {
+                        readNext()
+                        continue
+                    }
+                    throw IllegalStateException("Characters not expected: '\\'.")
+                case b'\"' => inString = !inString
+                case b'{' =>
+                    if (!inString) {
+                        stacks.put(JsonStateStack.JSON_OBJECT)
+                    }
+                case b'[' =>
+                    if (!inString) {
+                        stacks.put(JsonStateStack.JSON_ARRAY)
+                    }
+                case b'}' =>
+                    if (inString) {
+                        continue
+                    }
+                    if (stacks.top == JsonStateStack.JSON_OBJECT) {
+                        stacks.pop()
+                        if (stacks.depth == depth) {
+                            return
+                        }
+                        continue
+                    }
+                    throw IllegalStateException("Failed to skip.")
+                case b']' =>
+                    if (inString) {
+                        continue
+                    }
+                    if (stacks.top == JsonStateStack.JSON_ARRAY) {
+                        stacks.pop()
+                        if (stacks.depth == depth) {
                             throw IllegalStateException("Failed to skip.")
                         }
                         continue
@@ -780,13 +794,45 @@ public class JsonReader {
 
     @OverflowWrapping
     func readString(): String {
-        let nextByte = nextNonJsonWhitespace()
-        if (nextByte != b'\"') {
-            throw IllegalStateException("The next Token is not JSON String.")
+        if (nextNonJsonWhitespace() != b'\"') {
+            return readStringUnquoted()
         }
         index++
         availLen--
         return readStringQuoted()
+    }
+
+    @OverflowWrapping
+    func readStringUnquoted(): String {
+        checkBuffer()
+        var byte = buffer[index]
+        if (byte == b'{' || byte == b'[' || byte == b']' || byte == b'}') {
+            throw IllegalStateException(
+                "Expect a JsonBool, JsonNull, JsonNumber or a JsonString, but peeked '${Rune(byte)}'.")
+        }
+        var sb = StringBuilder()
+        while (true) {
+            for (i in index..index + availLen) {
+                byte = buffer[i]
+                if (byte > 128u8) {
+                    throw IllegalStateException("Expect an ascii byte sequence, but peeked '${byte}'.")
+                }
+                if (byte == b']' || byte == b',' || byte == b'}' || byte == b'\t' || byte == b'\f' || byte == b'\r' ||
+                    byte == b'\n' || byte == b' ') {
+                    unsafe { sb.appendFromUtf8Unchecked(buffer[index..i]) }
+                    availLen -= (i - index)
+                    index = i
+                    return sb.toString()
+                }
+            }
+            unsafe { sb.appendFromUtf8Unchecked(buffer[index..index + availLen]) }
+            availLen = 0
+            fillInBuf()
+            if (availLen <= 0) {
+                return sb.toString()
+            }
+        }
+        throw IllegalStateException() // unreachable
     }
 
     @OverflowWrapping
@@ -903,67 +949,8 @@ public class JsonReader {
             throw IllegalStateException("The next Token is not UInt64.")
         }
 
-        if (nextByte != b'0') {
-            return readUIntDecimal()
-        }
+        let (numSys, multmin): (UInt64, UInt64) = handleNumberSystem()
 
-        index++
-        availLen--
-        if (let Some(prefix) <- peekNext()) {
-            match (prefix) {
-                case b'b' | b'B' =>
-                    index++
-                    availLen--
-                    return readUIntRadix(2, BINARY_OVERFLOW_LIMIT_UI64)
-                case b'o' | b'O' =>
-                    index++
-                    availLen--
-                    return readUIntRadix(8, OCTAL_OVERFLOW_LIMIT_UI64)
-                case b'x' | b'X' =>
-                    index++
-                    availLen--
-                    return readUIntRadix(16, HEXADECIMAL_OVERFLOW_LIMIT_UI64)
-                case b'd' | b'D' =>
-                    index++
-                    availLen--
-                    return readUIntDecimal()
-                case _ => ()
-            }
-        }
-        return readUIntDecimal(result: 0)
-    }
-
-    @OverflowWrapping
-    private func readUIntDecimal(result!: UInt64 = 0): (UInt64, Bool) {
-        var res = result
-        while (true) {
-            if (availLen <= 0) {
-                fillInBuf()
-                if (availLen <= 0) {
-                    break
-                }
-            }
-            let nextByte = buffer[index]
-            if (!isDecimalDigit(nextByte)) {
-                break
-            }
-            let digit = UInt64(nextByte - b'0')
-            if (res > DECIMAL_OVERFLOW_LIMIT_UI64) {
-                return (0, true)
-            }
-            res = res * 10
-            if (MAXVAL_UI64 - res < digit) {
-                return (0, true)
-            }
-            res += digit
-            index++
-            availLen--
-        }
-        return (res, false)
-    }
-
-    @OverflowWrapping
-    private func readUIntRadix(numSys: UInt64, multmin: UInt64): (UInt64, Bool) {
         var result: UInt64 = 0
         while (true) {
             if (availLen <= 0) {
@@ -972,7 +959,8 @@ public class JsonReader {
                     break
                 }
             }
-            let nextByte = buffer[index]
+            nextByte = buffer[index]
+
             let digit = DIGITS_UI64[Int64(nextByte)]
             if (digit >= numSys) { // digit cannot equal or bigger then number system
                 break
@@ -980,11 +968,11 @@ public class JsonReader {
             if (result > multmin) {
                 return (0, true)
             }
-            result = result * numSys
+
             if (MAXVAL_UI64 - result < digit) {
                 return (0, true)
             }
-            result += digit
+            result = result * numSys + digit
             index++
             availLen--
         }
@@ -1044,7 +1032,7 @@ public class JsonReader {
             throw IllegalStateException("Failed to read json number.")
         }
 
-        let result = ensureFiniteJsonFloat(readFloatEx())
+        let result = readFloatEx()
         if (let Some(c) <- tryNextNonJsonWhitespace()) {
             if (c == b'e' || c == b'E') {
                 index++
@@ -1053,10 +1041,38 @@ public class JsonReader {
                 if (overflow) {
                     throw OverflowException("Overflow while reading JSON number.")
                 }
-                return ensureFiniteJsonFloat(result * (10.0 ** exponent))
+                return result * (10.0 ** exponent)
             }
         }
         return result
+    }
+
+    @OverflowWrapping
+    private func handleNumberSystem(): (UInt64, UInt64) {
+        if (peekNext() != b'0') {
+            return (10, DECIMAL_OVERFLOW_LIMIT_UI64)
+        }
+        index++
+        availLen--
+        match (peekNext()) {
+            case Some(b'b') | Some(b'B') =>
+                index++
+                availLen--
+                return (2, BINARY_OVERFLOW_LIMIT_UI64)
+            case Some(b'o') | Some(b'O') =>
+                index++
+                availLen--
+                return (8, OCTAL_OVERFLOW_LIMIT_UI64)
+            case Some(b'x') | Some(b'X') =>
+                index++
+                availLen--
+                return (16, HEXADECIMAL_OVERFLOW_LIMIT_UI64)
+            case Some(b'd') | Some(b'D') =>
+                index++
+                availLen--
+                return (10, DECIMAL_OVERFLOW_LIMIT_UI64)
+            case _ => return (10, DECIMAL_OVERFLOW_LIMIT_UI64)
+        }
     }
 
     func readBool(): Bool {
@@ -1124,9 +1140,6 @@ class StringBuffer {
     var size = 0
 
     func grow(minCapacity: Int64): Unit {
-        if (minCapacity > MAX_JSON_STREAM_STRING_BUFFER_SIZE) {
-            throw IllegalStateException("Json string length exceeds ${MAX_JSON_STREAM_STRING_BUFFER_SIZE}.")
-        }
         let oldCapacity: Int64 = data.size
         var newCapacity: Int64 = oldCapacity << 1
         if (newCapacity < minCapacity) {
@@ -1141,9 +1154,6 @@ class StringBuffer {
     func appendAll(elements: Array<Byte>) {
         let cSize: Int64 = elements.size
 
-        if (cSize > MAX_JSON_STREAM_STRING_BUFFER_SIZE - size) {
-            throw IllegalStateException("Json string length exceeds ${MAX_JSON_STREAM_STRING_BUFFER_SIZE}.")
-        }
         if (size + cSize > data.size) {
             grow(size + cSize)
         }
@@ -1154,9 +1164,6 @@ class StringBuffer {
 
     @OverflowWrapping
     func append(element: Byte) {
-        if (size >= MAX_JSON_STREAM_STRING_BUFFER_SIZE) {
-            throw IllegalStateException("Json string length exceeds ${MAX_JSON_STREAM_STRING_BUFFER_SIZE}.")
-        }
         if (size == data.size) {
             grow(size + 1)
         }

@@ -94,13 +94,11 @@ internal class ConcurrentSkipingLinkList<T> <: ILinkList<T> where T <: Hashable 
     }
 
     public func getNextNode(element: T): ?LinkedListNode<T> {
-        synchronized(mtx) {
-            var item = valueMap.get(element)
-            if (let Some(node) <- item) {
-                return node.next
-            }
-            return None
+        var item = valueMap.get(element)
+        if (let Some(node) <- item) {
+            return node.next
         }
+        return None
     }
 
     public func appendBefore(element: T, oldkey: ?T): LinkedListNode<T> {

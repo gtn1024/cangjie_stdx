@@ -1,6 +1,6 @@
 # 类
 
-## class CsvStrategy\<T>
+## class CsvStrategy
 
 ```cangjie
 public class CsvStrategy<T> <: DataStrategy<T> where T <: Serializable<T> {}
@@ -15,20 +15,20 @@ public class CsvStrategy<T> <: DataStrategy<T> where T <: Serializable<T> {}
 ### func provider(Configuration)
 
 ```cangjie
-public override func provider(_: Configuration): SerializableProvider<T>
+public override func provider(configuration: Configuration): SerializableProvider<T>
 ```
 
 功能：生成序列化数据迭代器。
 
 参数：
 
-- _: Configuration - 数据配置信息。
+- configuration: Configuration - 数据配置信息。
 
 返回值：
 
-- [SerializableProvider](#class-serializableprovidert)\<T> - 序列化迭代器对象。
+- [SerializableProvider](#class-serializableprovider)\<T> - 序列化迭代器对象。
 
-## class JsonStrategy\<T>
+## class JsonStrategy
 
 ```cangjie
 public class JsonStrategy<T> <: DataStrategy<T> where T <: Serializable<T> {}
@@ -43,20 +43,20 @@ public class JsonStrategy<T> <: DataStrategy<T> where T <: Serializable<T> {}
 ### func provider(Configuration)
 
 ```cangjie
-public override func provider(_: Configuration): SerializableProvider<T>
+public override func provider(configuration: Configuration): SerializableProvider<T>
 ```
 
 功能：生成序列化数据迭代器。
 
 参数：
 
-- _: Configuration - 数据配置信息。
+- configuration: Configuration - 数据配置信息。
 
 返回值：
 
 - SerializableProvider\<T> - 序列化迭代器对象。
 
-## class SerializableProvider\<T>
+## class SerializableProvider
 
 ```cangjie
 public class SerializableProvider<T> <: DataProvider<T> where T <: Serializable<T> {}
@@ -67,6 +67,16 @@ public class SerializableProvider<T> <: DataProvider<T> where T <: Serializable<
 父类型：
 
 - DataProvider\<T>
+
+### prop isInfinite
+
+```cangjie
+public prop isInfinite: Bool
+```
+
+功能：是否生成无限的数据。
+
+Bool。
 
 ### func provide()
 

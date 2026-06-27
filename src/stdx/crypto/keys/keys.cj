@@ -38,29 +38,29 @@ protected unsafe func describeImpl(
     message: String
 ): Unit {
     let keySize = UIntNative(body.size) // we do it outside of acq-release
-    let dynMsg = MallocDynMsg()
-    if (dynMsg.isNull()) {
+    let dynMsgPtr = MallocDynMsg()
+    if (dynMsgPtr.isNull()) {
         throw CryptoException("malloc failed")
     }
 
-    let keyBodyBytes = acquireArrayRawData(body)
+    let keyBytes = acquireArrayRawData(body)
     let result = try {
         f(
-            keyBodyBytes.pointer,
+            keyBytes.pointer,
             keySize,
             exception,
-            dynMsg
+            dynMsgPtr
         )
     } finally {
-        releaseArrayRawData(keyBodyBytes)
+        releaseArrayRawData(keyBytes)
     }
     try {
-        if (!dynMsg.read().found) {
-            let funcName = CString(dynMsg.read().funcName).toString()
+        if (!dynMsgPtr.read().found) {
+            let funcName = CString(dynMsgPtr.read().funcName).toString()
             throw CryptoException("Can not load openssl library or function ${funcName}.")
         }
     } finally {
-        FreeDynMsg(dynMsg)
+        FreeDynMsg(dynMsgPtr)
     }
 
     if (exception.read().hasException) {
@@ -471,7 +471,7 @@ func cjX509EncryptPrivateKey(
         } finally {
             FreeDynMsg(dynMsgPtr)
         }
-        res
+        return res
     }
 }
 
@@ -500,18 +500,18 @@ func cjX509DescribePrivateKey(
 
 func CRYPTO_free(ptr: CPointer<Byte>): Unit {
     unsafe {
-        let dynMsg = MallocDynMsg()
-        if (dynMsg.isNull()) {
+        let dynMsgPtr = MallocDynMsg()
+        if (dynMsgPtr.isNull()) {
             throw CryptoException("malloc failed")
         }
-        DYN_CRYPTO_free(ptr, dynMsg)
+        DYN_CRYPTO_free(ptr, dynMsgPtr)
         try {
-            if (!dynMsg.read().found) {
-                let funcName = CString(dynMsg.read().funcName).toString()
+            if (!dynMsgPtr.read().found) {
+                let funcName = CString(dynMsgPtr.read().funcName).toString()
                 throw CryptoException("Can not load openssl library or function ${funcName}.")
             }
         } finally {
-            FreeDynMsg(dynMsg)
+            FreeDynMsg(dynMsgPtr)
         }
     }
 }

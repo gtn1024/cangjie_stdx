@@ -22,7 +22,6 @@ import std.sync.*
 
 const INT64_TO_HEX: String = "0123456789abcdef"
 const MASK_I64: Int64 = 0x0f
-const DEFAULT_LOG_LENTH: Int64 = 256
 let shortDayOfWeekForm: Array<Str> = [Str("Sun"), Str("Mon"), Str("Tue"), Str("Wed"), Str("Thu"), Str("Fri"), Str("Sat")]
 let shortMonthForm: Array<Str> = [Str("Jan"), Str("Feb"), Str("Mar"), Str("Apr"), Str("May"), Str("Jun"), Str("Jul"),
     Str("Aug"), Str("Sep"), Str("Oct"), Str("Nov"), Str("Dec")]
@@ -542,26 +541,8 @@ func checkOtherTeStr(te: String): Unit {
     }
 }
 
-private func hasNoLeadingZeros(s: String): Bool {
-    if (s.isEmpty()) {
-        return false
-    }
-    
-    if (s == "0" || s[0] == b'-') {
-        return true
-    }
-
-    if (s[0] < b'1') {
-        return false
-    }
-    return true
-}
-
 func checkCl(hv: HeaderValue, headers: HttpHeaders): Int64 {
     let clStr = checkFirstClStr(hv.single) ?? throw HttpException("The content-length invalid.")
-    if (!hasNoLeadingZeros(clStr.toString())) {
-        throw HttpException("The content-length has leading zeros.")
-    }
     let cl = Int64.tryParse(clStr.toString()) ?? throw HttpException("The content-length invalid.")
     if (cl < 0) {
         throw HttpException("The content-length should not be negative.")
@@ -741,22 +722,4 @@ func max(a: UInt32, b: UInt32): UInt32 {
         return a
     }
     return b
-}
-
-func sanitizeForLog(data: Array<UInt8>, maxLen!: Int64 = DEFAULT_LOG_LENTH): String {
-    let result = StringBuilder()
-    let len = min(data.size, maxLen)
-    for (i in 0..len) {
-        let b = data[i]
-        if (b >= 0x20 && b != 0x7F) { // 0x20=SPACE (space character), 0x7F=DEL (delete character)
-            result.append(Rune(b))
-        } else {
-            result.append('.')
-        }
-    }
-    let sanitized = result.toString()
-    if (data.size > maxLen) {
-        return "${sanitized}... (truncated, ${data.size} bytes total)"
-    }
-    return sanitized
 }

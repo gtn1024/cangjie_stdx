@@ -1,0 +1,10 @@
+[2026-06-27 12:13:41] [cjpm_build] [INFO] args: Namespace(build_type=release, build_stage=postBuild, jobs=0, target=None, target_lib=[], target_toolchain=None, include=[], target_sysroot=None, stdlib_coverage=False, cjpm=False, build_args=[], without_effect_handlers=False, host=None, prefix=None, func=<function build at 0xffffa6dc0040>)
+[2026-06-27 12:13:41] [cjpm_build] [INFO] CJPM_DIR: /home/getn/repos/podtest
+[2026-06-27 12:13:41] [cjpm_build] [INFO] args.build_stage: postBuild
+[2026-06-27 12:13:41] [cjpm_build] [INFO] DEVECO_OH_NATIVE_HOME: 
+[2026-06-27 12:13:41] [cjpm_build] [INFO] begin build py----
+[2026-06-27 12:13:41] [cjpm_build] [INFO] args: Namespace(build_type=release, build_stage=postBuild, jobs=0, target=None, target_lib=[], target_toolchain=None, include=[], target_sysroot=None, stdlib_coverage=False, cjpm=False, build_args=[], without_effect_handlers=False, host=None, prefix=None, func=<function build at 0xffff84494040>)
+[2026-06-27 12:13:41] [cjpm_build] [INFO] CJPM_DIR: /home/getn/repos/podtest
+[2026-06-27 12:13:41] [cjpm_build] [INFO] args.build_stage: postBuild
+[2026-06-27 12:13:41] [cjpm_build] [INFO] DEVECO_OH_NATIVE_HOME: 
+[2026-06-27 12:13:41] [cjpm_build] [INFO] begin build py----

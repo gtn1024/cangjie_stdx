@@ -205,13 +205,25 @@ public class HttpResponseBuilder {
 
     prop headers: HttpHeaders {
         get() {
-            ensureHttpHeaders(_headers, {h => _headers = h})
+            return match (_headers) {
+                case Some(h) => h
+                case None =>
+                    let h = HttpHeaders()
+                    _headers = h
+                    return h
+            }
         }
     }
 
     prop trailers: HttpHeaders {
         get() {
-            ensureHttpHeaders(_trailers, {t => _trailers = t})
+            return match (_trailers) {
+                case Some(t) => t
+                case None =>
+                    let t = HttpHeaders()
+                    _trailers = t
+                    return t
+            }
         }
     }
 }
@@ -258,7 +270,13 @@ public class HttpResponse <: ToString {
      */
     public prop headers: HttpHeaders {
         get() {
-            ensureHttpHeaders(_headers, {h => _headers = h})
+            return match (_headers) {
+                case Some(h) => h
+                case None =>
+                    let h = HttpHeaders()
+                    _headers = h
+                    return h
+            }
         }
     }
 
@@ -278,7 +296,13 @@ public class HttpResponse <: ToString {
      */
     public prop trailers: HttpHeaders {
         get() {
-            ensureHttpHeaders(_trailers, {t => _trailers = t})
+            return match (_trailers) {
+                case Some(t) => t
+                case None =>
+                    let t = HttpHeaders()
+                    _trailers = t
+                    return t
+            }
         }
     }
 
@@ -336,7 +360,11 @@ public class HttpResponse <: ToString {
         var str = StringBuilder()
         str.append("${_version} ${_status} ${phrase}\r\n")
         str.append(_headers?.toString() ?? "\r\n")
-        appendBodySize(str, bodySize)
+        match (bodySize) {
+            case Some(0) => ()
+            case Some(s) => str.append("body size: ${s}\r\n")
+            case None => str.append("unknown body size\r\n")
+        }
         str.append(_trailers?.toString() ?? "")
         return str.toString()
     }

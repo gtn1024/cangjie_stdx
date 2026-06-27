@@ -666,8 +666,6 @@ class HttpEngineConn2 <: HttpEngineConn & InputStream {
         checkAndSetPseudoHeaders(fields[..pseudoHeadersNum])
         if (pseudoHeadersNum < fields.size) {
             checkAndSetRequestHeaders(fields[pseudoHeadersNum..])
-        } else {
-            headerSyncCounter.dec()
         }
 
         if (request._headers.isSome() && expected100Continue(request.headers)) { // cjlint-ignore !G.EXP.03
@@ -729,12 +727,6 @@ class HttpEngineConn2 <: HttpEngineConn & InputStream {
                     }
                     request._url = URL.parse(value)
                 case ":protocol" =>
-                    if (stream.server.localSettings[SettingsEnableConnectProtocol.code] == 0) {
-                        throw HttpStreamException(
-                            ProtocolError,
-                            "Malformed request, extended CONNECT protocol is disabled."
-                        )
-                    }
                     if (!h2UpgradeProtocols.contains(value)) {
                         throw HttpStreamException(
                             ProtocolError,
@@ -1221,13 +1213,10 @@ class WebSocketConn2 <: WebSocketConn {
     }
 
     public func readRaw(byteArray: Array<UInt8>): Int64 {
-        var len: Int64 = 0
-        while (len < byteArray.size) {
-            let singleReadLen = streamingSocket.read(byteArray[len..])
-            if (singleReadLen == 0) {
-                break
-            }
-            len += singleReadLen
+        var len = streamingSocket.read(byteArray)
+        // websocket need to read until the buffer is full
+        if (len != 0 && len < byteArray.size) {
+            len += readRaw(byteArray[len..])
         }
         return len
     }

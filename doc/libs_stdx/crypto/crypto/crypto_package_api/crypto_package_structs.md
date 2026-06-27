@@ -27,7 +27,7 @@ public struct OperationMode <: ToString & Equatable<OperationMode> {
 public static let CBC: OperationMode
 ```
 
-功能：Cipher Block Chaining（密码分组链接）工作模式，CBC 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("CBC")。
+功能：Cipher Block Chaining(密码分组链接)工作模式，CBC 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("CBC")。
 
 类型：[OperationMode](crypto_package_structs.md#struct-operationmode)
 
@@ -56,7 +56,7 @@ main() {
 public static let CFB: OperationMode
 ```
 
-功能：Cipher FeedBack（密文反馈）工作模式，CFB 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("CFB")。
+功能：Cipher FeedBack(密文反馈)工作模式，CFB 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("CFB")。
 
 类型：[OperationMode](crypto_package_structs.md#struct-operationmode)
 
@@ -116,10 +116,6 @@ public static let ECB: OperationMode
 
 功能：Electronic CodeBook（单子密码本）工作模式， ECB 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("ECB")。
 
-> **注意：**
->
-> 对块密码来说 ECB 是已知不安全的模式。请谨慎使用。
-
 类型：[OperationMode](crypto_package_structs.md#struct-operationmode)
 
 示例：
@@ -176,7 +172,7 @@ main() {
 public static let OFB: OperationMode
 ```
 
-功能：Output FeedBack（输出反馈）工作模式，OFB 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("OFB")。
+功能：Output FeedBack（输出反馈）工作模式，OFB 初始值是 [OperationMode](crypto_package_structs.md#struct-operationmode)("OFB")
 
 类型：[OperationMode](crypto_package_structs.md#struct-operationmode)
 
@@ -205,7 +201,7 @@ main() {
 public let mode: String
 ```
 
-功能：operation 分组加解密的工作模式，目前支持 ECB、CBC、CFB、OFB、CTR、GCM。
+功能：operation 分组加解密的工作模式，目前支持 ECB、CBC CFB OFB CTR GCM。
 
 类型：String
 

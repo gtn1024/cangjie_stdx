@@ -6,5 +6,6 @@
 # See https://cangjie-lang.cn/pages/LICENSE for license information.
 
 set(CRYPTO_SRCS
-    "*.cj"
+    secure_random.cj
+    symmetricCipher.cj
     CACHE INTERNAL "")

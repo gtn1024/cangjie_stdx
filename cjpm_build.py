@@ -295,10 +295,8 @@ CJPM_DIR = find_ancestor_and_cwd("cjpm")
 STDX_DIR = os.path.dirname(os.path.abspath(__file__))
 BUILD_DIR = os.path.join(STDX_DIR, "build_temp")
 SYNTAX_DIR = os.path.join(STDX_DIR, "src/stdx/syntax")
-CHIR_DIR = os.path.join(STDX_DIR, "src/stdx/chir")
-PLUGIN_DIR = os.path.join(STDX_DIR, "src/stdx/plugin")
 FUZZ_DIR = os.path.join(STDX_DIR, "src/stdx/fuzz")
-ASPECT_CJ_DIR = os.path.join(STDX_DIR, "src/stdx/aspect_cj")
+ASPECTCJ_DIR = os.path.join(STDX_DIR, "src/stdx/aspectCJ")
 CMAKE_BUILD_DIR = os.path.join(BUILD_DIR, "build")
 CMAKE_OUTPUT_DIR = os.path.join(CJPM_DIR, "target/" + BUILD_TYPE_CJPM)
 LOG_DIR = os.path.join(BUILD_DIR, "logs")
@@ -306,7 +304,7 @@ LOG_FILE = os.path.join(LOG_DIR, "cangjie.log")
 
 IS_WINDOWS = get_platform() == "windows"
 IS_MACOS = get_platform() == "macos"
-IS_ARM = platform.uname().processor in ["arm","aarch64","arm64"]
+IS_ARM = platform.machine() in ["arm", "aarch64", "arm64"] or platform.uname().processor in ["arm", "aarch64", "arm64"]
 # Wait for the version of aarch64 libcore to be ready.
 MAKE_JOBS = multiprocessing.cpu_count() + 2
 
@@ -927,10 +925,8 @@ def clean(args):
 def cleanLibs():
     LOG.info("begin clean libs...\n")
     output_dirs = []
-    output_dirs.append(ASPECT_CJ_DIR)
+    output_dirs.append(ASPECTCJ_DIR)
     output_dirs.append(SYNTAX_DIR)
-    output_dirs.append(CHIR_DIR)
-    output_dirs.append(PLUGIN_DIR)
     if IS_WINDOWS and not DEVECO_OH_NATIVE_HOME:
         output_dirs.append(FUZZ_DIR)
     for file_path in output_dirs:

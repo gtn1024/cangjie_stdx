@@ -1,0 +1,15 @@
+/home/getn/repos/podtest/target/release/stdx/libboundscheck.so
+/home/getn/repos/podtest/target/release/stdx/libboundscheck-static.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.compress.zlibFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.compress.tarFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.crypto.keysFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.crypto.keysFFI.so
+/home/getn/repos/podtest/target/release/stdx/libstdx.crypto.x509FFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.crypto.x509FFI.so
+/home/getn/repos/podtest/target/release/stdx/libcangjie-dynamicLoader-opensslFFI.a
+/home/getn/repos/podtest/target/release/stdx/libcangjie-dynamicLoader-opensslFFI.so
+/home/getn/repos/podtest/target/release/stdx/libstdx.encoding.jsonFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.encoding.json.streamFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.fuzz.fuzzFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.net.tlsFFI.a
+/home/getn/repos/podtest/target/release/stdx/libstdx.net.tlsFFI.so

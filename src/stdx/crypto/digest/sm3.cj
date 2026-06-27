@@ -84,7 +84,6 @@ public class SM3 <: Digest {
         unsafe {
             if (!sm3Ctx.isNull()) {
                 mdCtxFree(sm3Ctx)
-                sm3Ctx = CPointer<Unit>()
             }
             sm3Ctx = mdCtxNew()
             if (sm3Ctx.isNull()) {
@@ -121,7 +120,7 @@ func sm3Update(c: CPointer<Unit>, data: Array<Byte>): Unit {
 }
 
 func sm3Final(c: CPointer<Unit>, md: Array<Byte>): Unit {
-    var md_len: UInt32 = 0
+    var md_len: UIntNative = 0
     let dynMsgPtr = generateDynMsg()
     unsafe {
         let p: CPointerHandle<Byte> = acquireArrayRawData(md)

@@ -328,11 +328,11 @@ class LineIterator<T> <: Iterator<String> where T <: InputStream {
 }
 
 extend<T> LineIterator<T> <: Resource where T <: Resource {
-    public func isClosed(): Bool {
+    public func isClosed() {
         this.reader.isClosed()
     }
 
-    public func close(): Unit {
+    public func close() {
         this.reader.close()
     }
 }
@@ -424,9 +424,9 @@ enum Header {
  */
 public func csv<T>(
     fileName: String,
-    delimiter!: Rune = r',',
-    quoteChar!: Rune = r'"',
-    escapeChar!: Rune = r'"',
+    delimiter!: Rune = CSV_DEFAULT_DELIMITER,
+    quoteChar!: Rune = CSV_DEFAULT_QUOTE,
+    escapeChar!: Rune = CSV_DEFAULT_ESCAPE,
     commentChar!: Option<Rune> = None,
     header!: Option<Array<String>> = None,
     skipRows!: Array<UInt64> = [],
@@ -465,8 +465,8 @@ public func csv<T>(
  */
 public func tsv<T>(
     fileName: String,
-    quoteChar!: Rune = r'"',
-    escapeChar!: Rune = r'"',
+    quoteChar!: Rune = CSV_DEFAULT_QUOTE,
+    escapeChar!: Rune = CSV_DEFAULT_ESCAPE,
     commentChar!: Option<Rune> = None,
     header!: Option<Array<String>> = None,
     skipRows!: Array<UInt64> = [],

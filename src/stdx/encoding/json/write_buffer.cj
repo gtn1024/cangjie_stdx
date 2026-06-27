@@ -16,7 +16,6 @@ let BOOL_FALSE_STRING = "false".toArray()
 let NULL_STRING = "null".toArray()
 const MIN_CAPACITY = 16
 const BLANK: Byte = ' '
-const MAX_JSON_WRITE_DEPTH = 100
 
 /*
  * This is a stringbuilder customized for json serialization.
@@ -158,7 +157,6 @@ class WriteBuffer {
 
     func appendEscape(str: String, htmlSafe!: Bool = true) {
         var escapenum = 0
-
         unsafe {
             let input = acquireArrayRawData(str.rawData())
             escapenum = CJ_JSON_StringEscapeCharNumGet(input.pointer, str.size, htmlSafe)
@@ -190,18 +188,7 @@ class WriteBuffer {
     }
 }
 
-func checkJsonWriteDepth(depth: Int64): Unit {
-    if (depth > MAX_JSON_WRITE_DEPTH) {
-        throw JsonException("Json nested depth exceeds ${MAX_JSON_WRITE_DEPTH}.")
-    }
-}
-
 func jsonWriteWithoutFormat(json: JsonValue, buff: WriteBuffer, htmlSafe!: Bool = true): Unit {
-    jsonWriteWithoutFormat(json, buff, 0, htmlSafe: htmlSafe)
-}
-
-func jsonWriteWithoutFormat(json: JsonValue, buff: WriteBuffer, depth: Int64, htmlSafe!: Bool = true): Unit {
-    checkJsonWriteDepth(depth)
     match (json) {
         case jo: JsonObject =>
             if (jo.size() == 0) {
@@ -211,7 +198,7 @@ func jsonWriteWithoutFormat(json: JsonValue, buff: WriteBuffer, depth: Int64, ht
             buff.append(b'{')
             for ((strKey, jv) in jo.getFields()) {
                 buff.append(b'\"').appendEscape(strKey).append("\":".toArray())
-                jsonWriteWithoutFormat(jv, buff, depth + 1, htmlSafe: htmlSafe)
+                jsonWriteWithoutFormat(jv, buff, htmlSafe: htmlSafe)
                 buff.append(b',')
             }
             buff.removetail()
@@ -223,7 +210,7 @@ func jsonWriteWithoutFormat(json: JsonValue, buff: WriteBuffer, depth: Int64, ht
             }
             buff.append(b'[')
             for (item in ja.getItems()) {
-                jsonWriteWithoutFormat(item, buff, depth + 1, htmlSafe: htmlSafe)
+                jsonWriteWithoutFormat(item, buff, htmlSafe: htmlSafe)
                 buff.append(b',')
             }
             buff.removetail()
@@ -237,7 +224,6 @@ func jsonWriteWithoutFormat(json: JsonValue, buff: WriteBuffer, depth: Int64, ht
 }
 
 func jsonWriteObject(json: JsonObject, buff: WriteBuffer, depth: Int64, bracketInNewLine: Bool, indent: String, htmlSafe!: Bool = true): Unit {
-    checkJsonWriteDepth(depth)
     if (bracketInNewLine) {
         for (_ in 0..depth) {
             buff.append(indent)
@@ -260,7 +246,7 @@ func jsonWriteObject(json: JsonObject, buff: WriteBuffer, depth: Int64, bracketI
         match (jv) {
             case jo: JsonObject => jsonWriteObject(jo, buff, new_depth, false, indent, htmlSafe: htmlSafe)
             case ja: JsonArray => jsonWriteArray(ja, buff, new_depth, false, indent, htmlSafe: htmlSafe)
-            case _ => jsonWriteWithoutFormat(jv, buff, new_depth, htmlSafe: htmlSafe)
+            case _ => jsonWriteWithoutFormat(jv, buff, htmlSafe: htmlSafe)
         }
         buff.append(b',')
     }
@@ -273,7 +259,6 @@ func jsonWriteObject(json: JsonObject, buff: WriteBuffer, depth: Int64, bracketI
 }
 
 func jsonWriteArray(json: JsonArray, buff: WriteBuffer, depth: Int64, bracketInNewLine: Bool, indent: String, htmlSafe!: Bool = true): Unit {
-    checkJsonWriteDepth(depth)
     if (bracketInNewLine) {
         for (_ in 0..depth) {
             buff.append(indent)
@@ -295,7 +280,7 @@ func jsonWriteArray(json: JsonArray, buff: WriteBuffer, depth: Int64, bracketInN
         match (v) {
             case jo: JsonObject => jsonWriteObject(jo, buff, new_depth, false, indent, htmlSafe: htmlSafe)
             case ja: JsonArray => jsonWriteArray(ja, buff, new_depth, false, indent, htmlSafe: htmlSafe)
-            case _ => jsonWriteWithoutFormat(v, buff, new_depth, htmlSafe: htmlSafe)
+            case _ => jsonWriteWithoutFormat(v, buff, htmlSafe: htmlSafe)
         }
         buff.append(b',')
     }
@@ -307,33 +292,25 @@ func jsonWriteArray(json: JsonArray, buff: WriteBuffer, depth: Int64, bracketInN
     buff.append(b']')
 }
 
-// Keep container capacity estimation recomputed on each serialization. JsonArray and JsonObject expose
-// mutable backing collections, so a persistent cached capacity could become stale after external mutation.
-func asumecapacity(json: JsonValue, depth: Int64): Int64 {
-    checkJsonWriteDepth(depth)
+func asumecapacity(json: JsonValue): Int64 {
     match (json) {
         case jo: JsonObject =>
-            var sum: Int64 = 2  // {}
+            var sum = 2
             for ((k, v) in jo.getFields()) {
-                sum += k.size + 4  // "key": ,
-                sum += asumecapacity(v, depth + 1)
+                sum = sum + k.size + 4 // + "key": value,
+                sum += asumecapacity(v)
             }
             return sum
         case ja: JsonArray =>
-            var sum: Int64 = 2  // []
+            var sum = 2
             for (v in ja.getItems()) {
-                sum += asumecapacity(v, depth + 1) + 1  // value + comma
+                sum = sum + asumecapacity(v) + 1
             }
             return sum
-        case js: JsonString => return js.getValue().size + 2  // "value"
-        case _: JsonBool => return 5  // max of "false" and "true"
-        case _: JsonInt => return 22  // max len is 22
-        case _: JsonFloat => return 200  // not precision
-        case _: JsonNull => return 4  // "null"
-        case _ => return 0
+        case js: JsonString => return js.value.size + 2 // "value"
+        case _: JsonBool => return 5 // max of "false" and "true" 
+        case _: JsonInt => return 22 // max len is 22
+        case _: JsonFloat => return 200 // not precision 
+        case _ => return 4 // len of "null" is 4
     }
-}
-
-func asumecapacity(json: JsonValue): Int64 {
-    return asumecapacity(json, 0)
 }

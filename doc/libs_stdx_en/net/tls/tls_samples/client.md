@@ -5,17 +5,16 @@ Example:
 <!-- compile -->
 ```cangjie
 import std.net.TcpSocket
-import stdx.crypto.x509.X509Certificate
+import stdx.crypto.x509.{X509Certificate, PrivateKey}
 import stdx.net.tls.*
-import stdx.net.tls.common.*
 
 main() {
     var config = TlsClientConfig()
     config.verifyMode = TrustAll
-    config.supportedAlpnProtocols = ["h2"]
+    config.alpnProtocolsList = ["h2"]
 
     // For session resumption
-    var lastSession: ?TlsClientSession = None
+    var lastSession: ?TlsSession = None
     // Reconnection loop
     while (true) {
         try (socket = TcpSocket("127.0.0.1", 8443)) {
@@ -25,10 +24,7 @@ main() {
                 try {
                     tls.handshake()
                     // If successful, remember session for next reconnection
-                    lastSession = match (tls.handshakeResult) {
-                        case Some(r) => r.session as TlsClientSession
-                        case None => None
-                    }
+                    lastSession = tls.session
                 } catch (e: Exception) {
                     // If negotiation fails, clear the session
                     lastSession = None

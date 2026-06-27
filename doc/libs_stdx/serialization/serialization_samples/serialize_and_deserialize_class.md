@@ -1,8 +1,6 @@
 # class 序列化和反序列化
-
-示例：
-
 <!-- verify -->
+
 ```cangjie
 import stdx.serialization.serialization.*
 import std.math.*
@@ -84,7 +82,7 @@ main(): Unit {
 }
 ```
 
-运行结果：
+运行结果如下：
 
 ```text
 Abcde

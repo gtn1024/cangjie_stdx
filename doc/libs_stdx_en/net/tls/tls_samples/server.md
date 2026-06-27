@@ -11,8 +11,7 @@ Example:
 import std.io.*
 import std.fs.{File, OpenMode}
 import std.net.{TcpServerSocket, TcpSocket}
-import stdx.crypto.x509.X509Certificate
-import stdx.crypto.keys.GeneralPrivateKey
+import stdx.crypto.x509.{X509Certificate, PrivateKey}
 import stdx.net.tls.*
 
 // Paths to certificate and private key (user must provide these)
@@ -25,18 +24,18 @@ main() {
     let keyText = readTextFromFile(certificateKeyPath)
 
     let certificate = X509Certificate.decodeFromPem(pem)
-    let privateKey = GeneralPrivateKey.decodeFromPem(keyText)
+    let privateKey = PrivateKey.decodeFromPem(keyText)
 
     let config = TlsServerConfig(certificate, privateKey)
 
     // Optional: Enable TLS session resumption
-    let sessions = TlsServerSession.fromName("my-server")
+    let sessions = TlsSessionContext.fromName("my-server")
 
     try (server = TcpServerSocket(bindAt: 8443)) {
         server.bind()
 
         server.acceptLoop {
-            clientSocket => try (tls = TlsSocket.server(clientSocket, serverConfig: config, session: sessions)) {
+            clientSocket => try (tls = TlsSocket.server(clientSocket, serverConfig: config, sessionContext: sessions)) {
                 tls.handshake()
                 let buffer = Array<Byte>(100, repeat: 0)
                 tls.read(buffer)

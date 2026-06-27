@@ -11,10 +11,8 @@ package stdx.log
 import std.time.DateTime
 
 public func setGlobalLogger(logger: Logger): Unit {
-    synchronized(globalMtx) {
-        for (h in loggerHolderList) {
-            h.setLogger(logger)
-        }
+    for (h in loggerHolderList) {
+        h.setLogger(logger)
     }
 }
 

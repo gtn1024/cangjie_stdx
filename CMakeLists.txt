@@ -43,15 +43,10 @@ set(CMAKE_SKIP_INSTALL_ALL_DEPENDENCY TRUE)
 
 option(CANGJIE_CODEGEN_CJNATIVE_BACKEND "Build a version for CJNATIVE backend" ON)
 option(CANGJIE_SKIP_FIND_OPENSSL "Do not look for OpenSSL package, OpenSSL library will be searched by linker" OFF)
-option(CANGJIE_BUILD_WITHOUT_SYNTAX "Build a version without syntax" OFF)
-option(CANGJIE_BUILD_WITHOUT_CHIR "Build a version without chir, which also skips plugin and aspect_cj" OFF)
-option(CANGJIE_BUILD_WITHOUT_PLUGIN "Build a version without plugin" OFF)
-option(CANGJIE_BUILD_WITHOUT_ASPECT_CJ "Build a version without aspect_cj" OFF)
 
-# Static stdx artifacts keep the legacy auto resolver by default.
+# Static stdx artifacts use the "auto" OpenSSL resolver (prefer direct link when symbols exist,
+# otherwise fallback to dlopen/dlsym at runtime).
 set(CANGJIE_OPENSSL_FFI_OBJECTS_TARGET "cangjie-dynamicLoader-opensslFFI-auto-objs")
-# Strong resolver objects are built in parallel for the opt-in OpenSSL-strong package variant.
-set(CANGJIE_OPENSSL_FFI_STRONG_OBJECTS_TARGET "cangjie-dynamicLoader-opensslFFI-strong-objs")
 
 message(STATUS "Build type for the current project: ${CMAKE_BUILD_TYPE}")
 
@@ -225,5 +220,3 @@ if(CANGJIE_CODEGEN_CJNATIVE_BACKEND)
 endif()
 
 add_subdirectory(src)
-
-add_subdirectory(third_party)

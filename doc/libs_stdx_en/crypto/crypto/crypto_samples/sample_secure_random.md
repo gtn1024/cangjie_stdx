@@ -1,6 +1,6 @@
 # SecureRandom Usage
 
-SecureRandom creates random number objects.
+Random creates random number objects.
 
 Example:
 

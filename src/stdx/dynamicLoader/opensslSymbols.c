@@ -6,7 +6,6 @@
  * See https://cangjie-lang.cn/pages/LICENSE for license information.
  */
 #include <securec.h>
-#include <stdatomic.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -24,17 +23,14 @@
 #define OPENSSLPATH "libcrypto-3-x64.dll"
 #define OPENSSLPATHSSL "libssl-3-x64.dll"
 #elif defined(__APPLE__)
-#include <pthread.h>
 #include <dlfcn.h>
 #define OPENSSLPATH "libcrypto.3.dylib"
 #define OPENSSLPATHSSL "libssl.3.dylib"
 #elif defined(__ohos__)
-#include <pthread.h>
 #include <dlfcn.h>
 #define OPENSSLPATH "libcrypto_openssl.z.so"
 #define OPENSSLPATHSSL "libssl_openssl.z.so"
 #else
-#include <pthread.h>
 #include <dlfcn.h>
 #define OPENSSLPATH "libcrypto.so.3"
 #define OPENSSLPATHSSL "libssl.so.3"
@@ -42,12 +38,7 @@
 #include "opensslSymbols.h"
 void* g_singletonHandle = NULL;
 void* g_singletonHandleSsl = NULL;
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
-static bool g_singletonHandleOwned = false;
-static bool g_singletonHandleSslOwned = false;
-#endif
 
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
 typedef enum OpenSslBackendMode {
     OPENSSL_BACKEND_UNINITIALIZED = 0,
     OPENSSL_BACKEND_MAIN_IMAGE,
@@ -55,118 +46,12 @@ typedef enum OpenSslBackendMode {
     OPENSSL_BACKEND_UNAVAILABLE,
 } OpenSslBackendMode;
 
-#ifndef _WIN32
 static OpenSslBackendMode g_backendMode = OPENSSL_BACKEND_UNINITIALIZED;
-#endif
-#endif
 
 typedef struct OpenSslBackendCandidate {
     const char* cryptoPath;
     const char* sslPath;
 } OpenSslBackendCandidate;
-
-#define STDX_OPENSSL_CRYPTO_FILE_ENV "STDX_OPENSSL_CRYPTO_FILE"
-#define STDX_OPENSSL_SSL_FILE_ENV "STDX_OPENSSL_SSL_FILE"
-/* Keep configured library paths within a filesystem-sized bound before copying them. */
-#define STDX_OPENSSL_PATH_MAX_LEN 4096UL
-
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
-static char* g_configuredCryptoPath = NULL;
-static char* g_configuredSslPath = NULL;
-static bool g_hasConfiguredOpenSslPath = false;
-static bool g_hasStartedOpenSslLoad = false;
-#ifdef _WIN32
-static SRWLOCK g_openSslConfigLock = SRWLOCK_INIT;
-#else
-static pthread_mutex_t g_openSslConfigLock = PTHREAD_MUTEX_INITIALIZER;
-#endif
-#endif
-
-#ifdef _WIN32
-static INIT_ONCE g_opensslLoadOnce = INIT_ONCE_STATIC_INIT;
-#elif !defined(CANGJIE_OPENSSL_RESOLVE_STRONG)
-static pthread_once_t g_backendSelectOnce = PTHREAD_ONCE_INIT;
-#endif
-
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
-static void LockOpenSslConfig(void)
-{
-#ifdef _WIN32
-    AcquireSRWLockExclusive(&g_openSslConfigLock);
-#else
-    (void)pthread_mutex_lock(&g_openSslConfigLock);
-#endif
-}
-
-static void UnlockOpenSslConfig(void)
-{
-#ifdef _WIN32
-    ReleaseSRWLockExclusive(&g_openSslConfigLock);
-#else
-    (void)pthread_mutex_unlock(&g_openSslConfigLock);
-#endif
-}
-
-static char* DupCString(const char* src)
-{
-    if (src == NULL) {
-        return NULL;
-    }
-    size_t srcLen = strlen(src);
-    if (srcLen > STDX_OPENSSL_PATH_MAX_LEN) {
-        return NULL;
-    }
-    size_t len = srcLen + 1;
-    char* copy = (char*)malloc(len);
-    if (copy == NULL) {
-        return NULL;
-    }
-    if (memcpy_s(copy, len, src, len) != EOK) {
-        free(copy);
-        return NULL;
-    }
-    return copy;
-}
-
-static bool GetConfiguredOpenSslPaths(char** cryptoPath, char** sslPath)
-{
-    const char* selectedCryptoPath = NULL;
-    const char* selectedSslPath = NULL;
-    char* cryptoCopy = NULL;
-    char* sslCopy = NULL;
-    const char* envCryptoPath = NULL;
-    const char* envSslPath = NULL;
-
-    *cryptoPath = NULL;
-    *sslPath = NULL;
-
-    LockOpenSslConfig();
-    envCryptoPath = getenv(STDX_OPENSSL_CRYPTO_FILE_ENV);
-    envSslPath = getenv(STDX_OPENSSL_SSL_FILE_ENV);
-    if (envCryptoPath != NULL && envSslPath != NULL && envCryptoPath[0] != '\0' && envSslPath[0] != '\0') {
-        selectedCryptoPath = envCryptoPath;
-        selectedSslPath = envSslPath;
-    } else if (g_configuredCryptoPath != NULL && g_configuredSslPath != NULL) {
-        selectedCryptoPath = g_configuredCryptoPath;
-        selectedSslPath = g_configuredSslPath;
-    }
-    if (selectedCryptoPath != NULL && selectedSslPath != NULL) {
-        cryptoCopy = DupCString(selectedCryptoPath);
-        sslCopy = DupCString(selectedSslPath);
-    }
-    UnlockOpenSslConfig();
-
-    if (cryptoCopy == NULL || sslCopy == NULL) {
-        free(cryptoCopy);
-        free(sslCopy);
-        return false;
-    }
-
-    *cryptoPath = cryptoCopy;
-    *sslPath = sslCopy;
-    return true;
-}
-#endif
 
 DynMsg* MallocDynMsg(void)
 {
@@ -186,64 +71,6 @@ void FreeDynMsg(DynMsg* dynMsgPtr)
     }
     free((void*)dynMsgPtr);
 }
-
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
-int CJ_OpenSSL_SetPath(const char* cryptoPath, const char* sslPath)
-{
-    char* cryptoCopy = NULL;
-    char* sslCopy = NULL;
-    const char* envCryptoPath = NULL;
-    const char* envSslPath = NULL;
-    int ret = 0;
-
-    if (cryptoPath == NULL || sslPath == NULL || cryptoPath[0] == '\0' || sslPath[0] == '\0') {
-        return 0;
-    }
-
-    cryptoCopy = DupCString(cryptoPath);
-    sslCopy = DupCString(sslPath);
-    if (cryptoCopy == NULL || sslCopy == NULL) {
-        free(cryptoCopy);
-        free(sslCopy);
-        return 0;
-    }
-
-    LockOpenSslConfig();
-    envCryptoPath = getenv(STDX_OPENSSL_CRYPTO_FILE_ENV);
-    envSslPath = getenv(STDX_OPENSSL_SSL_FILE_ENV);
-    if (envCryptoPath != NULL && envSslPath != NULL && envCryptoPath[0] != '\0' && envSslPath[0] != '\0') {
-        goto EXIT;
-    }
-    if (g_hasConfiguredOpenSslPath || g_hasStartedOpenSslLoad || g_singletonHandle != NULL || g_singletonHandleSsl != NULL) {
-        goto EXIT;
-    }
-#ifndef _WIN32
-    if (g_backendMode != OPENSSL_BACKEND_UNINITIALIZED) {
-        goto EXIT;
-    }
-#endif
-
-    g_configuredCryptoPath = cryptoCopy;
-    g_configuredSslPath = sslCopy;
-    g_hasConfiguredOpenSslPath = true;
-    cryptoCopy = NULL;
-    sslCopy = NULL;
-    ret = 1;
-
-EXIT:
-    UnlockOpenSslConfig();
-    free(cryptoCopy);
-    free(sslCopy);
-    return ret;
-}
-#else
-int CJ_OpenSSL_SetPath(const char* cryptoPath, const char* sslPath)
-{
-    (void)cryptoPath;
-    (void)sslPath;
-    return 0;
-}
-#endif
 
 /*
  * "auto" resolver supports two discovery modes:
@@ -299,7 +126,6 @@ CANGJIE_PRAGMA_WEAK(BIO_s_mem)
 /* Used by DynPopFree() call sites. */
 CANGJIE_PRAGMA_WEAK(GENERAL_NAME_free)
 CANGJIE_PRAGMA_WEAK(X509_EXTENSION_free)
-CANGJIE_PRAGMA_WEAK(X509_free)
 
 /* Weak-mark all OpenSSL APIs referenced through defineFunction.inc. */
 #undef DEFINEFUNCTION
@@ -330,15 +156,11 @@ CANGJIE_PRAGMA_WEAK(X509_free)
 
 #endif
 
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
 #ifndef _WIN32
-static void EnsureLoadedImpl(void);
+static void EnsureLoaded(void);
 
 static void* TryDlopenOne(const char* path)
 {
-    if (&dlopen == NULL) {
-        return NULL;
-    }
     return dlopen(path, RTLD_LAZY | RTLD_LOCAL);
 }
 
@@ -355,7 +177,7 @@ static void* TryDlopen(const char* const* candidates, size_t count)
 
 static void CloseHandle(void* handle)
 {
-    if (&dlclose != NULL && handle != NULL) {
+    if (handle != NULL) {
         (void)dlclose(handle);
     }
 }
@@ -368,8 +190,6 @@ static bool TryLoadBackendPair(const OpenSslBackendCandidate* candidates, size_t
         if (cryptoHandle != NULL && sslHandle != NULL) {
             g_singletonHandle = cryptoHandle;
             g_singletonHandleSsl = sslHandle;
-            g_singletonHandleOwned = true;
-            g_singletonHandleSslOwned = true;
             return true;
         }
         CloseHandle(cryptoHandle);
@@ -378,21 +198,6 @@ static bool TryLoadBackendPair(const OpenSslBackendCandidate* candidates, size_t
     return false;
 }
 
-/*
- * Classify whether a symbol belongs to libssl or libcrypto.
- *
- * This classification is used to optimize symbol lookup by choosing the most likely handle first.
- * The classification may not be exhaustive (e.g., PEM_read_bio_SSL_SESSION or future OpenSSL
- * SSL-only symbols may be missed), but this is safe because:
- *
- * 1. Fallback mechanism: When a symbol is not found in the preferred handle, the lookup logic
- *    (see GetSymbolAddressImpl) will try the other handle, provided the two handles are different.
- * 2. Single-handle case: When g_singletonHandle == g_singletonHandleSsl (e.g., in fallback mode
- *    where both point to the same library), the classification has no effect at all.
- *
- * Worst case: An extra dlsym call is made, which has negligible performance impact.
- * The fallback ensures correctness even with incomplete classification.
- */
 static bool IsSslSymbol(const char* name)
 {
     return strncmp(name, "SSL_", strlen("SSL_")) == 0 ||
@@ -405,7 +210,7 @@ static bool IsSslSymbol(const char* name)
 }
 
 #if defined(__APPLE__) && defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
-static const char * const g_mainImageAnchorSymbols[] = {
+static const char* const g_mainImageAnchorSymbols[] = {
         "TLS_client_method",
         "SSL_CTX_new",
         "SSL_CTX_free",
@@ -425,10 +230,6 @@ static const char * const g_mainImageAnchorSymbols[] = {
  */
 static bool MainImageBackendAvailable(void)
 {
-    if (&dlsym == NULL) {
-        return false;
-    }
-
     for (size_t i = 0; i < sizeof(g_mainImageAnchorSymbols) / sizeof(g_mainImageAnchorSymbols[0]); i++) {
         if (dlsym(RTLD_MAIN_ONLY, g_mainImageAnchorSymbols[i]) == NULL) {
             return false;
@@ -438,8 +239,12 @@ static bool MainImageBackendAvailable(void)
 }
 #endif
 
-static void SelectBackendOnce(void)
+static void EnsureBackendSelected(void)
 {
+    if (g_backendMode != OPENSSL_BACKEND_UNINITIALIZED) {
+        return;
+    }
+
 #if defined(__APPLE__) && defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
     if (MainImageBackendAvailable()) {
         g_backendMode = OPENSSL_BACKEND_MAIN_IMAGE;
@@ -447,7 +252,7 @@ static void SelectBackendOnce(void)
     }
 #endif
 
-    EnsureLoadedImpl();
+    EnsureLoaded();
     if (g_singletonHandle != NULL || g_singletonHandleSsl != NULL) {
         g_backendMode = OPENSSL_BACKEND_DLOPEN;
     } else {
@@ -455,17 +260,9 @@ static void SelectBackendOnce(void)
     }
 }
 
-static void EnsureBackendSelected(void)
-{
-    (void)pthread_once(&g_backendSelectOnce, SelectBackendOnce);
-}
-
 static void* FindDlopenedFunction(const char* name)
 {
     void* func = NULL;
-    if (&dlsym == NULL) {
-        return NULL;
-    }
 #if defined(CANGJIE_OPENSSL_RESOLVE_AUTO) && defined(RTLD_DEFAULT) && !defined(__APPLE__)
     /*
      * On ELF platforms, static OpenSSL can be linked into the main binary.
@@ -499,29 +296,15 @@ static void* FindDlopenedFunction(const char* name)
 
 #endif
 
-#ifndef _WIN32
-static void EnsureLoadedImpl(void)
+static void EnsureLoaded(void)
 {
-    char* configuredCryptoPath = NULL;
-    char* configuredSslPath = NULL;
-
     if (g_singletonHandle != NULL || g_singletonHandleSsl != NULL) {
         return;
     }
-
-    LockOpenSslConfig();
-    g_hasStartedOpenSslLoad = true;
-    UnlockOpenSslConfig();
-
-    if (GetConfiguredOpenSslPaths(&configuredCryptoPath, &configuredSslPath)) {
-        const OpenSslBackendCandidate configuredCandidate[] = {
-                { configuredCryptoPath, configuredSslPath },
-        };
-        (void)TryLoadBackendPair(configuredCandidate, sizeof(configuredCandidate) / sizeof(configuredCandidate[0]));
-        free(configuredCryptoPath);
-        free(configuredSslPath);
-        return;
-    }
+#ifdef _WIN32
+    g_singletonHandle = LoadLibraryA(OPENSSLPATH);
+    g_singletonHandleSsl = LoadLibraryA(OPENSSLPATHSSL);
+#else
 #if defined(__APPLE__)
     const OpenSslBackendCandidate backendCandidates[] = {
             { "libcrypto.3.dylib", "libssl.3.dylib" },
@@ -558,71 +341,21 @@ static void EnsureLoadedImpl(void)
     }
 
     /*
-     * If the preferred pair cannot be opened together, still probe the standalone fallback names
-     * for both libcrypto and libssl. This preserves Android compatibility when only unversioned
-     * names such as libcrypto.so/libssl.so are packaged.
+     * Fallback for crypto-only consumers. Keep the single-handle case intact, but do not stitch
+     * together two independently chosen backends: that can mix incompatible SSL implementations.
      */
     g_singletonHandle = TryDlopen(cryptoCandidates, sizeof(cryptoCandidates) / sizeof(cryptoCandidates[0]));
-    g_singletonHandleSsl = TryDlopen(sslCandidates, sizeof(sslCandidates) / sizeof(sslCandidates[0]));
-    if (g_singletonHandle != NULL && g_singletonHandleSsl != NULL) {
-        g_singletonHandleOwned = true;
-        g_singletonHandleSslOwned = true;
-        return;
-    }
-
-    /*
-     * Keep the single-handle fallback for crypto-only consumers or ssl-only deployments.
-     * When only one backend is available, route both lookup paths through that handle.
-     */
     if (g_singletonHandle != NULL) {
         g_singletonHandleSsl = g_singletonHandle;
-        g_singletonHandleOwned = true;
-        g_singletonHandleSslOwned = false;
         return;
     }
 
+    g_singletonHandleSsl = TryDlopen(sslCandidates, sizeof(sslCandidates) / sizeof(sslCandidates[0]));
     if (g_singletonHandleSsl != NULL) {
         g_singletonHandle = g_singletonHandleSsl;
-        g_singletonHandleOwned = false;
-        g_singletonHandleSslOwned = true;
     }
-}
-
-#else
-static BOOL CALLBACK EnsureLoadedOnceCallback(PINIT_ONCE initOnce, PVOID parameter, PVOID* context)
-{
-    char* configuredCryptoPath = NULL;
-    char* configuredSslPath = NULL;
-
-    (void)initOnce;
-    (void)parameter;
-    (void)context;
-
-    LockOpenSslConfig();
-    g_hasStartedOpenSslLoad = true;
-    UnlockOpenSslConfig();
-
-    if (GetConfiguredOpenSslPaths(&configuredCryptoPath, &configuredSslPath)) {
-        g_singletonHandle = LoadLibraryA(configuredCryptoPath);
-        g_singletonHandleSsl = LoadLibraryA(configuredSslPath);
-        g_singletonHandleOwned = (g_singletonHandle != NULL);
-        g_singletonHandleSslOwned = (g_singletonHandleSsl != NULL);
-        free(configuredCryptoPath);
-        free(configuredSslPath);
-        return TRUE;
-    }
-    g_singletonHandle = LoadLibraryA(OPENSSLPATH);
-    g_singletonHandleSsl = LoadLibraryA(OPENSSLPATHSSL);
-    g_singletonHandleOwned = (g_singletonHandle != NULL);
-    g_singletonHandleSslOwned = (g_singletonHandleSsl != NULL);
-    return TRUE;
-}
-
-static void EnsureLoaded(void)
-{
-    (void)InitOnceExecuteOnce(&g_opensslLoadOnce, EnsureLoadedOnceCallback, NULL, NULL);
-}
 #endif
+}
 
 static void* FindFunction(const char* name)
 {
@@ -647,9 +380,6 @@ static void* FindFunction(const char* name)
     }
 #if defined(__APPLE__) && defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
     if (g_backendMode == OPENSSL_BACKEND_MAIN_IMAGE) {
-        if (&dlsym == NULL) {
-            return NULL;
-        }
         /* Keep all lookups inside the main executable once that backend has been selected. */
         return dlsym(RTLD_MAIN_ONLY, name);
     }
@@ -661,133 +391,68 @@ static void* FindFunction(const char* name)
 #endif
     return func;
 }
-#endif
 
-/* Resolve/load OpenSSL lazily on first symbol use. */
-#ifndef CANGJIE_OPENSSL_RESOLVE_STRONG
+/* In non-auto mode, pre-load OpenSSL libraries at load time. */
 __attribute__((constructor)) void Singleton(void)
 {
-    (void)0;
+#ifndef CANGJIE_OPENSSL_RESOLVE_AUTO
+    EnsureLoaded();
+#endif
 }
 
-/* Close runtime-loaded OpenSSL libraries when the library is unloaded. */
+/* Auto free or close OpenSSL libraries when the library is unloaded. */
 __attribute__((destructor)) void CloseSymbolTable(void)
 {
 #ifdef _WIN32
-    if (g_singletonHandleOwned && g_singletonHandle != NULL) {
+    if (g_singletonHandle != NULL) {
         (void)FreeLibrary(g_singletonHandle);
     }
-    if (g_singletonHandleSslOwned && g_singletonHandleSsl != NULL) {
+    if (g_singletonHandleSsl != NULL) {
         (void)FreeLibrary(g_singletonHandleSsl);
     }
 #else
-    if (g_singletonHandleOwned && &dlclose != NULL && g_singletonHandle != NULL) {
+    if (g_singletonHandle != NULL) {
         (void)dlclose(g_singletonHandle);
     }
-    if (g_singletonHandleSslOwned && &dlclose != NULL && g_singletonHandleSsl != NULL) {
+    if (g_singletonHandleSsl != NULL && g_singletonHandleSsl != g_singletonHandle) {
         (void)dlclose(g_singletonHandleSsl);
     }
 #endif
-    g_singletonHandle = NULL;
-    g_singletonHandleSsl = NULL;
-    g_singletonHandleOwned = false;
-    g_singletonHandleSslOwned = false;
-    free(g_configuredCryptoPath);
-    free(g_configuredSslPath);
-    g_configuredCryptoPath = NULL;
-    g_configuredSslPath = NULL;
 }
-#endif
 
 /**============= Api =============*/
 
 #define CHECKFUNCTION(dynMsg, index, name, errCode)                                                                                                                                \
     if (func##index == NULL) {                                                                                                                                                     \
-        if ((dynMsg) != NULL) {                                                                                                                                                    \
-            (dynMsg)->found = false;                                                                                                                                               \
-            (dynMsg)->funcName = (char*)(name);                                                                                                                                    \
-        }                                                                                                                                                                          \
+        (dynMsg)->found = false;                                                                                                                                                   \
+        (dynMsg)->funcName = name;                                                                                                                                                 \
         return errCode;                                                                                                                                                            \
     }
 
-static inline uintptr_t LoadCachedFunctionBits(_Atomic(uintptr_t)* cache)
-{
-    return atomic_load_explicit(cache, memory_order_acquire);
-}
-
-static inline void PublishCachedFunctionBits(_Atomic(uintptr_t)* cache, uintptr_t desired)
-{
-    uintptr_t expected = 0;
-    if (desired == 0) {
-        return;
-    }
-    (void)atomic_compare_exchange_strong_explicit(
-        cache, &expected, desired, memory_order_release, memory_order_acquire);
-}
-
-#if defined(CANGJIE_OPENSSL_RESOLVE_STRONG) || defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
-static void* ResolveDynPopFreeFunction(const char* funcName)
-{
-    /*
-     * DynPopFree() is only used for X509-owned stack element destructors. Keep the allowlist
-     * explicit so strong mode does not silently reintroduce runtime symbol lookup fallback.
-     */
-    if (strcmp(funcName, "GENERAL_NAME_free") == 0) {
-        return (void*)GENERAL_NAME_free;
-    }
-    if (strcmp(funcName, "X509_EXTENSION_free") == 0) {
-        return (void*)X509_EXTENSION_free;
-    }
-    if (strcmp(funcName, "X509_free") == 0) {
-        return (void*)X509_free;
-    }
-    return NULL;
-}
-#endif
-
-#if defined(CANGJIE_OPENSSL_RESOLVE_STRONG)
-#define FINDFUNCTIONI(dynMsg, index, name, errCode)                                                                                                                                \
-    static _Atomic(uintptr_t) funcBits##index = 0;                                                                                                                                 \
-    SSLFunc##index func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                       \
-    if (func##index == NULL) {                                                                                                                                                     \
-        func##index = (SSLFunc##index)(name);                                                                                                                                      \
-        PublishCachedFunctionBits(&funcBits##index, (uintptr_t)func##index);                                                                                                      \
-        func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                                   \
-    }                                                                                                                                                                              \
-    CHECKFUNCTION(dynMsg, index, #name, errCode)
-#elif defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
+#if defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
 #if CANGJIE_OPENSSL_AUTO_WEAK_AVAILABLE
 #define FINDFUNCTIONI(dynMsg, index, name, errCode)                                                                                                                                \
-    static _Atomic(uintptr_t) funcBits##index = 0;                                                                                                                                 \
-    SSLFunc##index func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                       \
+    static SSLFunc##index func##index = NULL;                                                                                                                                      \
     if (func##index == NULL) {                                                                                                                                                     \
         func##index = (SSLFunc##index)(name);                                                                                                                                      \
         if (func##index == NULL) {                                                                                                                                                 \
             func##index = (SSLFunc##index)(FindFunction(#name));                                                                                                                   \
         }                                                                                                                                                                          \
-        PublishCachedFunctionBits(&funcBits##index, (uintptr_t)func##index);                                                                                                      \
-        func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                                   \
     }                                                                                                                                                                              \
     CHECKFUNCTION(dynMsg, index, #name, errCode)
 #else
 #define FINDFUNCTIONI(dynMsg, index, name, errCode)                                                                                                                                \
-    static _Atomic(uintptr_t) funcBits##index = 0;                                                                                                                                 \
-    SSLFunc##index func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                       \
+    static SSLFunc##index func##index = NULL;                                                                                                                                      \
     if (func##index == NULL) {                                                                                                                                                     \
         func##index = (SSLFunc##index)(FindFunction(#name));                                                                                                                       \
-        PublishCachedFunctionBits(&funcBits##index, (uintptr_t)func##index);                                                                                                      \
-        func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                                   \
     }                                                                                                                                                                              \
     CHECKFUNCTION(dynMsg, index, #name, errCode)
 #endif
 #else
 #define FINDFUNCTIONI(dynMsg, index, name, errCode)                                                                                                                                \
-    static _Atomic(uintptr_t) funcBits##index = 0;                                                                                                                                 \
-    SSLFunc##index func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                       \
+    static SSLFunc##index func##index = NULL;                                                                                                                                      \
     if (func##index == NULL) {                                                                                                                                                     \
         func##index = (SSLFunc##index)(FindFunction(#name));                                                                                                                       \
-        PublishCachedFunctionBits(&funcBits##index, (uintptr_t)func##index);                                                                                                      \
-        func##index = (SSLFunc##index)LoadCachedFunctionBits(&funcBits##index);                                                                                                   \
     }                                                                                                                                                                              \
     CHECKFUNCTION(dynMsg, index, #name, errCode)
 #endif
@@ -855,58 +520,58 @@ void DYN_OPENSSL_secure_free(void* ptr, DynMsg* dynMsg)
     return func(ptr, OPENSSL_FILE, OPENSSL_LINE);
 }
 
-long DYN_SSL_CTX_set_min_proto_version(SSL_CTX* ctx, int version, DynMsg* dynMsg)
+int DYN_SSL_CTX_set_min_proto_version(SSL_CTX* ctx, int version, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, -1)
-    return func(ctx, SSL_CTRL_SET_MIN_PROTO_VERSION, (long)version, NULL);
+    return func(ctx, SSL_CTRL_SET_MIN_PROTO_VERSION, version, NULL);
 }
 
-long DYN_SSL_CTX_set_max_proto_version(SSL_CTX* ctx, int version, DynMsg* dynMsg)
+int DYN_SSL_CTX_set_max_proto_version(SSL_CTX* ctx, int version, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, -1)
-    return func(ctx, SSL_CTRL_SET_MAX_PROTO_VERSION, (long)version, NULL);
+    return func(ctx, SSL_CTRL_SET_MAX_PROTO_VERSION, version, NULL);
 }
 
 long DYN_SSL_CTX_set_dh_auto(SSL_CTX* ctx, int onoff, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, 0)
-    return func(ctx, SSL_CTRL_SET_DH_AUTO, (long)onoff, NULL);
+    return func(ctx, SSL_CTRL_SET_DH_AUTO, onoff, NULL);
 }
 
-long DYN_SSL_CTX_add0_chain_cert(SSL_CTX* ctx, X509* x509, DynMsg* dynMsg)
+int DYN_SSL_CTX_add0_chain_cert(SSL_CTX* ctx, X509* x509, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, 0)
-    return func(ctx, SSL_CTRL_CHAIN_CERT, 0, (void*)(x509));
+    return func(ctx, SSL_CTRL_CHAIN_CERT, 0, (char*)(x509));
 }
 
 long DYN_SSL_CTX_set_mode(SSL_CTX* ctx, long mode, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, 0)
     return func((ctx), SSL_CTRL_MODE, (mode), NULL);
 }
 
 long DYN_SSL_CTX_set1_sigalgs_list(SSL_CTX* ctx, const char* str, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, 0)
-    return func(ctx, SSL_CTRL_SET_SIGALGS_LIST, 0, (void*)(str));
+    return func(ctx, SSL_CTRL_SET_SIGALGS_LIST, 0, (char*)(str));
 }
 
 long DYN_SSL_CTX_set_session_cache_mode(SSL_CTX* ctx, long mode, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(SSL_CTX*, int, long, void*);
+    typedef int (*SSLFunc)(SSL_CTX*, int, long, void*);
     FINDFUNCTION(dynMsg, SSL_CTX_ctrl, -1)
     return func(ctx, SSL_CTRL_SET_SESS_CACHE_MODE, mode, NULL);
 }
 
-long DYN_BIO_pending(BIO* b, DynMsg* dynMsg)
+size_t DYN_BIO_pending(BIO* b, DynMsg* dynMsg)
 {
-    typedef long (*SSLFunc)(BIO*, int, long, void*);
+    typedef size_t (*SSLFunc)(BIO*, int, long, void*);
     FINDFUNCTION(dynMsg, BIO_ctrl, 0)
     return func(b, BIO_CTRL_PENDING, 0, NULL);
 }
@@ -1165,16 +830,17 @@ void DYN_BIO_set_retry_write(BIO* a, DynMsg* dynMsg)
     DYN_BIO_set_flags(a, (BIO_FLAGS_WRITE | BIO_FLAGS_SHOULD_RETRY), dynMsg);
 }
 
-void DynPopFree(void* extlist, const char* funcName, DynMsg* dynMsg)
+void DynPopFree(void* extlist, char* funcName, DynMsg* dynMsg)
 {
     typedef void (*SSLFunc0)(void*);
     SSLFunc0 func0 = NULL;
-#if defined(CANGJIE_OPENSSL_RESOLVE_STRONG)
-    func0 = (SSLFunc0)ResolveDynPopFreeFunction(funcName);
-    CHECKFUNCTION(dynMsg, 0, funcName, )
-#elif defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
+#if defined(CANGJIE_OPENSSL_RESOLVE_AUTO)
     if (CANGJIE_OPENSSL_AUTO_WEAK_AVAILABLE) {
-        func0 = (SSLFunc0)ResolveDynPopFreeFunction(funcName);
+        if (strcmp(funcName, "GENERAL_NAME_free") == 0 && &GENERAL_NAME_free != NULL) {
+            func0 = (SSLFunc0)GENERAL_NAME_free;
+        } else if (strcmp(funcName, "X509_EXTENSION_free") == 0 && &X509_EXTENSION_free != NULL) {
+            func0 = (SSLFunc0)X509_EXTENSION_free;
+        }
     }
     if (func0 == NULL) {
         func0 = (SSLFunc0)(FindFunction(funcName));

@@ -2,17 +2,11 @@
 
 ## Introduction
 
-The extension library `stdx` is an extension module provided by the Cangjie programming language (i.e., a non-core standard library, but an official supplementary feature set). It is a key component of the language ecosystem, supplementing Cangjie with more practical capabilities covering multiple domains, including aspect-oriented programming, compression and decompression, security (secure encryption capabilities/message digest algorithms/Asymmetric encryption and decryption and signature algorithms/digital certificate processing functions), encoding and decoding (base64/hex/json/url), networking (http/tls), logging, syntax parsing, unit test extensions, concurrent programming model, non-local control operation and serialization.
+The extension library `stdx` is an extension module provided by the Cangjie programming language (i.e., a non-core standard library, but an official supplementary feature set). It is a key component of the language ecosystem, supplementing Cangjie with more practical capabilities covering multiple domains, including aspect-oriented programming, compression and decompression, security (secure encryption capabilities/message digest algorithms/Asymmetric encryption and decryption and signature algorithms/digital certificate processing functions), encoding and decoding (base64/hex/json/url), networking (http/tls), logging, unit test extensions, concurrent programming model, non-local control operation and serialization.
 
-Architecture Diagram:
-
-![](figures/stdx_Architecture_Diagram_en.png)
-
-- actors: Provides a concurrent programming model designed to simplify the handling of concurrent tasks.
-- aspect_cj: Provides annotations related to aspect-oriented programming in Cangjie.
+- aspectCJ: Provides annotations related to aspect-oriented programming in Cangjie.
 - compress: Provides compression and decompression functions.
 - crypto: Provides a utility library for cryptographic operations.
-- effect: Provides a powerful non-local control operation.
 - encoding: Provides a basic utility library for data encoding and decoding.
 - fuzz: Provides an automated software testing method.
 - log: Provides a single logging API.
@@ -20,8 +14,9 @@ Architecture Diagram:
 - net: Provides network communication and secure transmission functions.
 - serialization: Provides the capability of serialization and deserialization.
 - string_intern: Provides polled caching capability for string objects.
-- syntax: Provides Cangjie source code syntax parsing functions.
 - unittest: Provides the capability to supply test data in serialized input formats when writing unit test code for Cangjie projects.
+- actors: Provides a concurrent programming model designed to simplify the handling of concurrent tasks.
+- effect: Provides a powerful non-local control operation.
 
 ## Operating Instructions
 
@@ -39,7 +34,7 @@ This requires `curl` and `unzip`. Please ensure these tools are installed in you
 Execute directly in your command line (note the arguments at the end, modify as needed):
 
 ```shell
-bash -c "$(curl -fsSL https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/main/downloader.sh)" -- 1.0.0.1
+bash -c "$(curl -fsSL https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/dev/downloader.sh)" -- 1.0.0.1
 ```
 
 ### Windows
@@ -55,7 +50,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Then, run the script in a regular PowerShell window (note the arguments at the end, modify as needed):
 
 ```powershell
-irm https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/main/downloader.ps1 -OutFile "$env:TEMP\downloader.ps1"; & "$env:TEMP\downloader.ps1" 1.0.0.1
+irm https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/dev/downloader.ps1 -OutFile "$env:TEMP\downloader.ps1"; & "$env:TEMP\downloader.ps1" 1.0.0.1
 ```
 
 ### Parameters
@@ -68,12 +63,12 @@ irm https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/main/downloader.ps1 -OutFil
 
 ```shell
 # On Linux/macOS, download the ohos-aarch64 version of v1.0.0.1 and extract it to the ./cangjie_libs directory
-bash -c "$(curl -fsSL https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/main/downloader.sh)" -- 1.0.0.1 -p ohos-aarch64 -d ./cangjie_libs
+bash -c "$(curl -fsSL https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/dev/downloader.sh)" -- 1.0.0.1 -p ohos-aarch64 -d ./cangjie_libs
 ```
 
 ```powershell
 # On Windows, download the windows-x64 version of v1.0.0.1 and extract it to the C:\cangjie_libs directory
-irm https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/main/downloader.ps1 -OutFile "$env:TEMP\downloader.ps1"; & "$env:TEMP\downloader.ps1" 1.0.0.1 -p windows-x64 -d C:\cangjie_libs
+irm https://raw.gitcode.com/Cangjie/cangjie_stdx/raw/dev/downloader.ps1 -OutFile "$env:TEMP\downloader.ps1"; & "$env:TEMP\downloader.ps1" 1.0.0.1 -p windows-x64 -d C:\cangjie_libs
 ```
 
 ### Supported \<platform-arch>
@@ -93,16 +88,16 @@ The following platform and architecture combinations are currently supported:
 ```text
 /stdx
 ├─ build                        # Directory of Engineering Construction
-├─ doc                          # Directory of stdx library document
+├─ doc                          # Directory of STDX library document
 ├─ figures                      # architecture pictures
-├─ src                          # Directory of stdx package codes
+├─ src                          # Directory of STDX package codes
 │   └─ stdx
 │       ├── actors              # Provides Actors
-│       ├── aspect_cj           # Provides AOP
+│       ├── aspectCJ            # Provides AOP
 │       ├── compress            # Provides compression and decompression
 │       ├── crypto              # Provide security related capabilities
-│       ├── effect              # Provides user-level APIs for handling the Effect Handler feature. This is an experimental feature and requires the use of a Cangjie compiler that supports this mechanism.
-│       ├── dynamicLoader       # OpenSSL dynamic loading module
+|       ├── effect              # Provides user-level APIs for handling the Effect Handler feature. This is an experimental feature and requires the use of a Cangjie compiler that supports this mechanism.
+│       ├── dynamicLoader       # Openssl dynamic loading module
 │       ├── encoding            # Provide JSON and string encoding related capabilities
 │       ├── fuzz                # Provides the Cangjie fuzz engine based on coverage feedback
 │       ├── log                 # Provides logging related
@@ -110,8 +105,7 @@ The following platform and architecture combinations are currently supported:
 │       ├── net                 # Provide network communication and other capabilities
 │       ├── serialization       # Provides serialization and deserialization
 │       ├── string_intern       # Provides polled caching capability for string objects
-│       ├── syntax              # Provides syntax parsing functions
-│       └── unittest            # Provides unit testing extension
+│       └─  unittest            # Provides unit testing extension
 │
 ├─ third_party                  # Directory of third-party components
 └─ target                       # Directory of constructed products
@@ -119,7 +113,7 @@ The following platform and architecture combinations are currently supported:
 
 ## Constraints
 
-Support for building `stdx` in Ubuntu/macOS (x86_64, aarch64), Cangjie SDK 1.0.0 and above versions, please refer to the [Build Dependency Tools](https://gitcode.com/Cangjie/cangjie_build/blob/main/doc_en/env.md).
+Support for building `stdx` in Ubuntu/MacOS (x86_64, aarch64), Cangjie SDK 1.0.0 and above versions, please refer to the [Build Dependency Tools](https://gitcode.com/Cangjie/cangjie_build/blob/main/docs/env_zh.md).
 
 Note: Future versions of this extension library may contain incompatible changes, and cross-version backward compatibility is not guaranteed. Please fully assess the version adaptation risks before use.
 
@@ -167,7 +161,7 @@ python3 build.py install
     - `-t` or `--build-type`，specifies the type of build artifact, which can be either `release` or `debug`
     - `--target-lib` specifies the openssl lib directory
 
-3. `build.py install` command installs the build artifacts to the `target` directory.
+3. `build.py install` ommand installs the build artifacts to the `output` directory.
 
 If the compilation is successful, a product directory named target by default will be obtained in the project directory.
 
@@ -175,7 +169,7 @@ For more information, please take a look at the [build.py](build.py) or use `--h
 
 ##### Method 2
 
-Currently, stdx (main branch) also supports building via cjpm, and the build command is as follows:
+Currently, stdx (dev branch) also supports building via cjpm, and the build command is as follows:
 
 ```shell
 cjpm build
@@ -185,7 +179,7 @@ For detailed usage of cjpm, refer to [cjpm Documentation](https://gitcode.com/Ca
 
 Building via cjpm has some dependencies, see [dependency list](./doc/libs_stdx_en/source_code_dependency.md#Dependencies).
 
-Currently, the stdx binary packages built via cjpm do not include aspect_cj and syntax, and there are no fuzz packages on the Windows platform.
+Currently, the stdx binary packages built via cjpm do not include aspectCJ and syntax, and there are no fuzz packages on the Windows platform.
 
 ### Integration Build Guide
 
@@ -220,99 +214,22 @@ explain:
 > **illustrate:**
 >
 > - `cjpm.toml` is the configuration file of the Cangjie package management tool CJPM. For details, please refer to the Cangjie Programming Language Tool User Guide.
-> - The configuration method is the same for Windows, Linux, and macOS.
-> - On macOS, using stdx may trigger a popup warning about unknown source or inability to detect malware. After extracting stdx, you can run `xattr -dr com.apple.quarantine <stdx extraction path> &> /dev/null || true` in the terminal to remove the quarantine attribute. For example: `xattr -dr com.apple.quarantine ~/Downloads/darwin_x86_64_cjnative/ &> /dev/null || true`
+> - The configuration method is the same for Windows, Linux, and MacOS.
+> - On MacOS, using stdx may trigger a popup warning about unknown source or inability to detect malware. After extracting stdx, you can run `xattr -dr com.apple.quarantine <stdx extraction path> &> /dev/null || true` in the terminal to remove the quarantine attribute. For example: `xattr -dr com.apple.quarantine ~/Downloads/darwin_x86_64_cjnative/ &> /dev/null || true`
 > - If you import the static library of `stdx` and use the crypto and net packages, you need to add `-lcrypt32` to `compile-option` on `Windows`.
 > - When using dynamic `stdx` binaries (`.so`/`.dll`), OpenSSL is resolved at runtime via `dlopen/dlsym` (Unix-like) or `LoadLibrary/GetProcAddress` (Windows); linking OpenSSL statically (`.a`/`.lib`) into the application will not be used by this runtime resolver.
-> - On `Linux`, the default static `stdx` libraries use an OpenSSL resolver in `auto` mode: they prefer directly linked OpenSSL symbols, and fall back to `dlopen/dlsym` only when needed. If the fallback may be used, add `-ldl`.
-> - When linking OpenSSL statically for the default `auto` static libraries, `--whole-archive` is only needed if you want to force `libssl.a` and `libcrypto.a` into the final executable; otherwise the fallback path may still try to load system `libssl/libcrypto`.
-> - For `static-static-link-extern/stdx`, do not use `--whole-archive` or `-force_load` as the default. Place the OpenSSL archive inputs (`libssl.a` and `libcrypto.a`) after `stdx` libraries that reference them so the linker pulls only the required objects.
-> - In cross-compilation scenarios, if there is a need to develop custom macro packages and their business logic must rely on stdx for implementation, the stdx path for the local development platform must also be configured in addition to that for the target runtime platform.
+> - On `Linux`, static `stdx` uses an OpenSSL resolver in `auto` mode: it prefers direct linking when OpenSSL symbols are available, and falls back to `dlopen/dlsym` only when needed (add `-ldl` if the fallback is used). When linking OpenSSL statically (`.a`), you may need `--whole-archive` to ensure the archive is actually pulled in; otherwise the fallback may try to load system `libssl/libcrypto`.
+> - When linking OpenSSL statically, place `-lssl -lcrypto` after `stdx` libraries that reference them to avoid “undefined reference” due to static link order.
 
-**Default `static/stdx` auto resolver example**: after configuring the `stdx` static library path through `cjpm.toml` or your existing build command, set `STATIC_OPENSSL_DIR` to the directory that stores OpenSSL static libraries. The following command shows only the OpenSSL archive link options and forces the OpenSSL archives into the final executable.
+**Static OpenSSL linking example**: Assuming the directory that stores OpenSSL static libraries is `STATIC_OPENSSL_DIR`, the command is as follows.
 
 ```bash
-export STATIC_OPENSSL_DIR=/path/to/openssl/lib
-
 # GNU ld
-cjc main.cj \
-    --link-option "-Bstatic" \
-    --link-option "--whole-archive" \
-    --link-option "${STATIC_OPENSSL_DIR}/libssl.a" \
-    --link-option "${STATIC_OPENSSL_DIR}/libcrypto.a" \
-    --link-option "--no-whole-archive" \
-    --link-option "-Bdynamic"
+cjc -L $STATIC_OPENSSL_DIR --link-option "-Bstatic" --link-option "--whole-archive" -lssl -lcrypto --link-option "--no-whole-archive" --link-option "-Bdynamic" main.cj
 
 # Apple ld64
-cjc main.cj \
-    --link-option "-force_load" \
-    --link-option "${STATIC_OPENSSL_DIR}/libssl.a" \
-    --link-option "-force_load" \
-    --link-option "${STATIC_OPENSSL_DIR}/libcrypto.a"
+cjc -L $STATIC_OPENSSL_DIR --link-option "-force_load" --link-option "$STATIC_OPENSSL_DIR/libssl.a" --link-option "-force_load" --link-option "$STATIC_OPENSSL_DIR/libcrypto.a" main.cj
 ```
-
-For `static-static-link-extern/stdx`, after configuring the `stdx` static library path through `cjpm.toml` or your existing build command, provide the OpenSSL archives normally. The following command shows only the OpenSSL archive link options:
-
-```bash
-export STATIC_OPENSSL_DIR=/path/to/openssl/lib
-
-cjc main.cj \
-    --link-option "${STATIC_OPENSSL_DIR}/libssl.a" \
-    --link-option "${STATIC_OPENSSL_DIR}/libcrypto.a"
-```
-
-### Installed Binary Layout
-
-The following uses the installed `stdx` on Linux/cjnative as an example to illustrate its binary layout.
-
-- `dynamic/stdx`: dynamic libraries and related runtime artifacts
-- `static/stdx`: default static libraries and FFI archives
-- `static-static-link-extern/stdx`: static libraries exposed for external static linking
-
-The installed package should be documented against these output directories instead of intermediate files under `build_temp`.
-
-### OpenSSL Static Linking Layout
-
-For Linux/cjnative, the installed static package layout distinguishes two OpenSSL-linking behaviors by directory:
-
-- `static/stdx`: the default static-library directory
-- `static-static-link-extern/stdx`: the directory for external static linking
-
-Key differences:
-
-- Libraries from `static/stdx` may fall back to runtime OpenSSL loading when necessary.
-- Libraries from `static-static-link-extern/stdx` do not use `dlopen/dlsym` fallback and do not depend on system OpenSSL discovery at runtime.
-- When using `static-static-link-extern/stdx`, the final application link step must provide the required `libssl.a` and `libcrypto.a`.
-- If the linked OpenSSL archive is missing required symbols, the build fails at final link time instead of falling back at runtime.
-
-Version reminder:
-
-- `stdx` expects an OpenSSL 3.x dependency set. If the OpenSSL version is too low, required symbols may be missing and the build or runtime may fail.
-- Do not mix different OpenSSL major versions across compile, link, and runtime stages. For example, compiling against OpenSSL 3 headers but linking or loading OpenSSL 1.1 can lead to missing symbols, ABI mismatch, or undefined behavior.
-- When using `static-static-link-extern/stdx`, make sure `libssl.a` and `libcrypto.a` come from the same OpenSSL build and version.
-- When using `dynamic/stdx` or libraries from `static/stdx`, make sure the runtime-loaded `libssl` and `libcrypto` files are from the same OpenSSL version family.
-
-Suggested handling:
-
-- If the OpenSSL version is too low, upgrade to a complete OpenSSL 3.x release first, then rebuild or relink the application.
-- If compile-time headers, link-time archives, and runtime dynamic libraries are not from the same version family, replace them with artifacts from one consistent OpenSSL installation.
-- If you use `static-static-link-extern/stdx`, clean the old link inputs and relink with one matching pair of `libssl.a` and `libcrypto.a`.
-- When using `static-static-link-extern/stdx`, the final link step must provide the OpenSSL symbols required by the `stdx` static libraries that participate in linking.
-- If you use a trimmed OpenSSL archive with `static-static-link-extern/stdx` and the final link reports missing OpenSSL symbols, it means the current `stdx` link set still requires those symbols. Add back the corresponding real implementations in `libssl.a` or `libcrypto.a`.
-- Do not decide trimming only from the application's direct OpenSSL usage. Also check whether the linked `stdx` static libraries still reference additional OpenSSL symbols.
-- Do not use hand-written empty implementations to bypass these link errors. An empty implementation may satisfy the linker, but it does not provide correct runtime behavior and may cause leaks, state corruption, functional errors, or security problems.
-- If you use `dynamic/stdx` or `static/stdx`, remove conflicting old `libssl` and `libcrypto` files from the runtime search path and keep only the intended OpenSSL 3.x library set visible to the loader.
-- If you encounter missing-symbol errors, first verify the exact library files that are being linked or loaded, then check whether they all come from the same OpenSSL version and architecture.
-
-Typical OpenSSL-related libraries affected by this distinction include:
-
-- `libstdx.crypto.digest.a`
-- `libstdx.crypto.keys.a`
-- `libstdx.crypto.crypto.a`
-- `libstdx.crypto.x509.a`
-- `libstdx.net.tls.a`
-
-Use `static-static-link-extern/stdx` when you want an explicit static-link contract with OpenSSL and do not want runtime fallback behavior. In this mode, OpenSSL archive location is controlled by the application's existing link flags such as `-L` and `link-option`.
 
 **Configuration example**：Assuming the development environment is Windows x86_64 and importing the dynamic binary of `stdx`, the `cjpm.toml` configuration example is as follows:
 
@@ -397,7 +314,95 @@ main () {
 
 ### Configure stdx source dependencies
 
-In addition to integrating stdx binaries, stdx currently supports source code dependency. For detailed usage, see [see Source Code Integration Guidance](./doc/libs_stdx_en/source_code_dependency.md)
+In addition to integrating stdx binaries, stdx currently supports source code dependency.
+
+#### Three Integration Methods
+
+stdx has three source code integration methods: git source dependency, local source dependency, and Cangjie central repository source dependency.
+
+##### git source code dependency
+
+In project's `cjpm.toml` file, add the following source code dependency configuration:
+
+```toml
+[dependencies]
+  stdx = { git = "https://gitcode.com/Cangjie/cangjie_stdx.git", branch = "dev", output-type = "dynamic" }
+```
+
+In the directory where project's cjpm.toml file is located, execute the `cjpm update` command to synchronously update the source code of this repository.
+
+##### local Source Code Dependency
+
+If developers do not wish to depend on this repository via git, Developers can directly download the full source code of this repository branch (including the cjpm.toml configuration file of this repository), and then add a local module dependency in the project's cjpm.toml file.
+
+```toml
+[dependencies]
+  stdx = { path = "/path/to/cangjie_stdx", output-type="dynamic"}
+```
+
+After completing the addition of local module dependencies, developers can use stdx in the project.
+
+##### Cangjie Central Repository Source Code Dependency
+
+If developers do not wish to directly depend on local source code, they can also depend on stdx via the Cangjie central repository.
+
+To depend on stdx via the Cangjie central repository, developers need to add a central repository configuration file in the project and add a central repository module dependency in the project's cjpm.toml file. Please refer to [Cangjie central repository usage guide](https://pkgdocs.cangjie-lang.cn/docs/zh/1.0.0/central-repo/source_zh_cn/overview.html) for specific configuration steps.
+
+```toml
+[dependencies]
+  stdx = { version = "x.y.z", output-type="dynamic"}
+```
+
+After completing the addition of central repository module dependencies, developers can use stdx in the project.
+
+#### Package Scope
+
+Currently, the integrated stdx for source code dependencies does not include aspectCJ and syntax, and there is no fuzz package on the Windows platform.
+
+#### Supported Platforms
+
+- Linux
+- macOS
+- Windows
+- Cross-compile OpenHarmony
+
+#### Cross-compiling OpenHarmony
+
+Cross-compiling OpenHarmony on Linux and macOS platforms requires configuring environment variables for the cross-compilation toolchain (non DevEco Studio projects). [Please refer to compiling ohos-x86_64 and ohos-aarch64 toolchains](https://gitcode.com/Cangjie/cangjie_build/blob/dev/docs/linux_ohos_toolchain.md)
+
+1. OHOS_TOOLCHAIN_PATH (Binary directory of Clang/LLVM compiler in the compilation toolchain, e.g., /opt/buildtools/ohos_root/prebuilts/clang/ohos/linux-x86_64/llvm/bin)
+
+2. OHOS_SYSROOT_PATH (OpenHarmony system header directory, e.g., /opt/buildtools/ohos_root/out/sdk/obj/third_party/musl/sysroot)
+
+DevEco Studio comes with its own OpenHarmony toolchain, so there is no need to set the environment variables above.
+
+Cross-compilation command: cjpm build --target aarch64-linux-ohos or cjpm build --target x86_64-linux-ohos
+
+> **Note**:
+>
+> Some versions of DevEco Studio may lack openssl header files. If the build process reports an error stating that openssl header files cannot be found, developers need to prepare the openssl header files and place them in the sysroot of DevEco Studio.
+>
+> - Common Windows paths such as `C:\Program Files\Huawei\DevEco Studio\sdk\default\openharmony\native\sysroot\usr\include\openssl`.
+>
+> - Common macOS paths such as  `/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/sysroot/usr/include/openssl`.
+
+#### Dependencies
+
+Since stdx needs to pull and compile external open-source C libraries, and there are also packages involving C interoperability, the current build has some additional dependencies (except when using DevEco Studio, which comes with the following tools). Please prepare the following dependencies in advance and configure the environment variables.
+
+- python: > 3.7
+- cmake: >= 3.16.5 且 < 4
+- ninja: >1.10
+- openssl: >= 3 (The environment variable OPENSSL_ROOT_DIR needs to be configured to point to the root directory of the OpenSSL installation)
+- clang: >= 15.0.4 且 < 16 (Linux or macOS)
+- mingw-w64 (Windows) [Download link](https://github.com/niXman/mingw-builds-binaries/releases/download/12.2.0-rt_v10-rev2/x86_64-12.2.0-release-posix-seh-msvcrt-rt_v10-rev2.7z)
+
+#### Common Issues
+
+- **Cannot find OPENSSL**: Please check if the environment variable OPENSSL_ROOT_DIR is configured, and if the lib directory under OPENSSL_ROOT_DIR contains the openssl dynamic library.
+- **zlib compilation fails**: First check if the third_party/zlib directory contains zlib source files. If not, it is a code pull failure. Please check the network connection. If it is present, please check if the cmake version is compatible (>= 3.16.5 and < 4).
+- **vsnprintf_s redefinition error on Windows**: Please check if gcc is the one provided by the mingw-w64 dependency.
+- **undefined reference to `CJ_XXX`**: Either depend on the stdx dynamic library or manually add compile-option `-lstdx.encoding.jsonFFI -lstdx.encoding.json.streamFFI -lstdx.compress.zlibFFI -lstdx.compress.tarFFI -lstdx.crypto.keysFFI -lstdx.crypto.x509FFI -lstdx.net.tlsFFI -lcangjie-dynamicLoader-opensslFFI` to the project's cjpm.toml file.
 
 ## License
 

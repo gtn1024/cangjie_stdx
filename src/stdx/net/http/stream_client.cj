@@ -213,24 +213,26 @@ class ClientStream {
                 v == "websocket"
             case None => false
         }
-        let authority = if (req.url.port.isEmpty()) {
-            req.url.host + ":443"
-        } else {
-            req.url.host
-        }
         var path: String
         // use proxy
-        if (host != authority) {
+        if (host != req.url.hostName + ":" + req.url.port) {
             path = req.url.toString()
         } else if (req.url.path.isEmpty() && req.method == "OPTIONS") {
             path = ASTERISK
         } else {
             path = canonicalPath(req.url.path)
-            if (let Some(query) <- req.url.query && !query.isEmpty()) {
+            if (let Some(query) <- req.url.query) {
                 path += "?${query}"
             }
+            if (let Some(fragment) <- req.url.fragment) {
+                path += "#${fragment}"
+            }
         }
-        headers.add((":authority", authority))
+        if (req.url.port.isEmpty()) {
+            headers.add((":authority", req.url.host + ":443"))
+        } else {
+            headers.add((":authority", req.url.host))
+        }
         headers.add((":method", req.method))
         if (req.method != "CONNECT" || isWebsocket) {
             headers.add((":scheme", "https"))
@@ -854,19 +856,16 @@ class Http2ClientBodyProvider <: InputStream & WebSocketConn & Resource {
         if (!isConnect) {
             throw HttpException("Not Connect response, call read.")
         }
+        var len: Int64
         try {
-            var len: Int64 = 0
-            while (len < byteArray.size) {
-                let singleReadLen = conn.read(byteArray[len..])
-                if (singleReadLen == 0) {
-                    break
-                }
-                len += singleReadLen
+            len = conn.read(byteArray)
+            if (len != 0 && len < byteArray.size) {
+                len += conn.read(byteArray[len..])
             }
-            return len
         } catch (e: Exception) {
             throw ConnectionException("Connection closed.")
         }
+        return len
     }
 
     public func writeRaw(byteArray: Array<UInt8>): Unit {

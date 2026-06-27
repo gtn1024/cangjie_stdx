@@ -56,7 +56,8 @@ TrustAll
 ## enum TlsVersion
 
 ```cangjie
-public enum TlsVersion <: ToString & Hashable & Equatable<TlsVersion> {
+@Derive[ToString, Hashable, Equatable]
+public enum TlsVersion {
     V1_2 | V1_3 | TLCP | ...
 }
 ```

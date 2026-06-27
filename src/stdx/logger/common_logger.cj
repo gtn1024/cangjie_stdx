@@ -10,7 +10,7 @@ package stdx.logger
 
 import std.collection.ArrayList
 import std.io.OutputStream
-import std.sync.{AtomicBool, Mutex}
+import std.sync.AtomicBool
 import stdx.log.*
 
 enum LogStyle {
@@ -19,31 +19,17 @@ enum LogStyle {
     | JSON
 }
 
-class CommonLoggerState {
-    let mode: LogStyle
-    let output: OutputStream
-    let ioLock = Mutex()
-
-    init(output: OutputStream, mode: LogStyle) {
-        this.output = output
-        this.mode = mode
-    }
-}
-
 class CommonLogger <: Logger {
     let _attrs = ArrayList<Attr>()
     var _level = LogLevel.INFO
-    let _state: CommonLoggerState
+    let _mode: LogStyle
+    let o: OutputStream
+
     let _closed = AtomicBool(false)
 
     init(output: OutputStream, mode: LogStyle) {
-        _state = CommonLoggerState(output, mode)
-    }
-
-    private init(state: CommonLoggerState, level: LogLevel, attrs: Array<Attr>) {
-        _state = state
-        _level = level
-        _attrs.add(all: attrs)
+        o = output
+        _mode = mode
     }
 
     public mut prop level: LogLevel {
@@ -65,16 +51,13 @@ class CommonLogger <: Logger {
     }
 
     public func log(record: LogRecord): Unit {
-        let localRecord = record.clone()
         let _as = this._attrs.clone()
-        _as.add(all: localRecord.attrs)
-        localRecord.attrs = _as.toArray()
-        synchronized(_state.ioLock) {
-            match (_state.mode) {
-                case LogStyle.SIMPLE => logSimple(localRecord, _state.output)
-                case LogStyle.TEXT => logText(localRecord, _state.output)
-                case LogStyle.JSON => logJson(localRecord, _state.output)
-            }
+        _as.add(all: record.attrs)
+        record.attrs = unsafe { _as.getRawArray() }
+        match (_mode) {
+            case LogStyle.SIMPLE => logSimple(record, o)
+            case LogStyle.TEXT => logText(record, o)
+            case LogStyle.JSON => logJson(record, o)
         }
     }
 
@@ -86,15 +69,16 @@ class CommonLogger <: Logger {
         if (isClosed()) {
             return
         }
-        synchronized(_state.ioLock) {
-            if (_closed.compareAndSwap(false, true)) {
-                _state.output.flush()
-            }
+        if (_closed.compareAndSwap(false, true)) {
+            o.flush()
         }
     }
-
+    
     func clone(): CommonLogger {
-        CommonLogger(_state, _level, _attrs.toArray())
+        let cl = CommonLogger(o, _mode)
+        cl.level = this.level
+        cl._attrs.add(all: this._attrs)
+        return cl
     }
 }
 

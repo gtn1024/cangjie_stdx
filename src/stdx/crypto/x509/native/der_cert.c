@@ -40,7 +40,7 @@ struct X509CertInfo {
 // Clone the parse result from X509 cert.
 static void* DataClone(const uint8_t* source, size_t size)
 {
-    void* temp = (void*)malloc(sizeof(char) * size);
+    void* temp = (void*)malloc((uint32_t)sizeof(char) * size);
     if (temp == NULL) {
         return NULL;
     }
@@ -82,7 +82,6 @@ extern void* DYN_CJCreateCert(void* pubKey, void* priKey, void* issuer, void* su
         return NULL;
     }
     if (DYN_X509_set_version(cert, CJ_VERSION_TYPE, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
 
@@ -92,14 +91,12 @@ extern void* DYN_CJCreateCert(void* pubKey, void* priKey, void* issuer, void* su
     if (DYN_BN_hex2bn(&bn, certInfo->serialNumber, dynMsg) <= 0) {
         DYN_BN_free(bn, dynMsg);
         DYN_ASN1_INTEGER_free(serial, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     serial = DYN_BN_to_ASN1_INTEGER(bn, serial, dynMsg);
     if (DYN_X509_set_serialNumber(cert, serial, dynMsg) <= 0) {
         DYN_BN_free(bn, dynMsg);
         DYN_ASN1_INTEGER_free(serial, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     DYN_BN_free(bn, dynMsg);
@@ -109,59 +106,48 @@ extern void* DYN_CJCreateCert(void* pubKey, void* priKey, void* issuer, void* su
     ASN1_TIME* tm = DYN_ASN1_TIME_new(dynMsg);
     if (DYN_ASN1_TIME_set_string(tm, certInfo->notBefore, dynMsg) <= 0) {
         DYN_ASN1_TIME_free(tm, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (DYN_X509_set1_notBefore(cert, tm, dynMsg) <= 0) {
         DYN_ASN1_TIME_free(tm, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (DYN_ASN1_TIME_set_string(tm, certInfo->notAfter, dynMsg) <= 0) {
         DYN_ASN1_TIME_free(tm, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (DYN_X509_set1_notAfter(cert, tm, dynMsg) <= 0) {
         DYN_ASN1_TIME_free(tm, dynMsg);
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     DYN_ASN1_TIME_free(tm, dynMsg);
 
     // set x509_name
     if (subject != NULL && DYN_X509_set_subject_name(cert, subject, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (DYN_X509_set_issuer_name(cert, issuer, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
 
     // set public key
     if (DYN_X509_set_pubkey(cert, pubKey, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
 
     // set extensions// set extensions
     if (AddExt(cert, NID_subject_alt_name, certInfo->altNames, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (AddExt(cert, NID_key_usage, certInfo->keyUsage, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
     if (AddExt(cert, NID_ext_key_usage, certInfo->extKeyUsage, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
 
     // sign certificate with digest
     if (DYN_X509_sign(cert, priKey, digest, dynMsg) <= 0) {
-        DYN_X509_free(cert, dynMsg);
         return NULL;
     }
 
@@ -180,24 +166,12 @@ extern void DYN_CJKeyFree(void* key, DynMsg* dynMsg)
 
 extern void* DYN_CJGetPubKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)
 {
-    const unsigned char* start = *data;
-    EVP_PKEY* key = DYN_d2i_PUBKEY(NULL, data, length, dynMsg);
-    if (key != NULL && *data != start + length) {
-        DYN_EVP_PKEY_free(key, dynMsg);
-        return NULL;
-    }
-    return (void*)key;
+    return (void*)DYN_d2i_PUBKEY(NULL, data, length, dynMsg);
 }
 
 extern void* DYN_CJGetPriKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)
 {
-    const unsigned char* start = *data;
-    EVP_PKEY* key = DYN_d2i_AutoPrivateKey(NULL, data, length, dynMsg);
-    if (key != NULL && *data != start + length) {
-        DYN_EVP_PKEY_free(key, dynMsg);
-        return NULL;
-    }
-    return (void*)key;
+    return (void*)DYN_d2i_AutoPrivateKey(NULL, data, length, dynMsg);
 }
 
 extern int DYN_CJGetCertLen(void* cert, unsigned char** out, DynMsg* dynMsg)
@@ -219,7 +193,7 @@ static size_t GetSizeInGeneralNamesByType(GENERAL_NAMES* subjectAltNames, int cn
 }
 
 static void StoreResultByType(
-    GENERAL_NAMES* subjectAltNames, int type, struct ByteArrayResult* result, DynMsg* dynMsg)
+    GENERAL_NAMES* subjectAltNames, int type, struct StringArrayResult* result, DynMsg* dynMsg)
 {
     if (subjectAltNames == NULL) {
         return;
@@ -229,7 +203,7 @@ static void StoreResultByType(
     if (validCnt == 0) {
         return;
     }
-    result->buffer = (struct ByteResult*)malloc(sizeof(struct ByteResult) * validCnt);
+    result->buffer = (char**)malloc(sizeof(char*) * validCnt);
     if (result->buffer == NULL) {
         return;
     }
@@ -239,14 +213,8 @@ static void StoreResultByType(
     for (int i = 0; i < cnt; i++) {
         GENERAL_NAME* name = DYN_OPENSSL_sk_value((void*)subjectAltNames, i, dynMsg);
         if (name->type == type) {
-            size_t len = (size_t)(unsigned int)DYN_ASN1_STRING_length(name->d.dNSName, dynMsg);
-            result->buffer[index].size = 0;
-            result->buffer[index].buffer =
-                (uint8_t*)DataClone(DYN_ASN1_STRING_get0_data(name->d.dNSName, dynMsg), len);
-            if (result->buffer[index].buffer != NULL) {
-                result->buffer[index].size = len;
-            }
-            index++;
+            size_t len = (size_t)(unsigned int)(DYN_ASN1_STRING_length(name->d.dNSName, dynMsg) + 1);
+            result->buffer[index++] = (char*)DataClone(DYN_ASN1_STRING_get0_data(name->d.dNSName, dynMsg), len);
         }
     }
 }
@@ -272,13 +240,9 @@ static void StoreIPResult(GENERAL_NAMES* subjectAltNames, struct ByteArrayResult
         GENERAL_NAME* name = DYN_OPENSSL_sk_value((void*)subjectAltNames, i, dynMsg);
         if (name->type == GEN_IPADD) {
             size_t len = (size_t)(unsigned int)DYN_ASN1_STRING_length(name->d.iPAddress, dynMsg);
-            result->buffer[index].size = 0;
-            result->buffer[index].buffer =
+            result->buffer[index].size = len;
+            result->buffer[index++].buffer =
                 (uint8_t*)DataClone(DYN_ASN1_STRING_get0_data(name->d.iPAddress, dynMsg), len);
-            if (result->buffer[index].buffer != NULL) {
-                result->buffer[index].size = len;
-            }
-            index++;
         }
     }
 }
@@ -288,7 +252,7 @@ static void GetExtensionResultFromName(GENERAL_NAMES* subjectAltNames, int type,
     switch (type) {
         case GEN_EMAIL:
         case GEN_DNS:
-            StoreResultByType(subjectAltNames, type, (struct ByteArrayResult*)result, dynMsg);
+            StoreResultByType(subjectAltNames, type, (struct StringArrayResult*)result, dynMsg);
             break;
         case GEN_IPADD:
             StoreIPResult(subjectAltNames, (struct ByteArrayResult*)result, dynMsg);
@@ -312,7 +276,6 @@ static void GetX509ExtensionByNameType(
     GENERAL_NAMES* subjectAltNames =
         (GENERAL_NAMES*)DYN_X509_get_ext_d2i(cert, NID_subject_alt_name, NULL, NULL, dynMsg);
     if (dynMsg && dynMsg->found == false) {
-        DYN_X509_free(cert, dynMsg);
         return;
     }
     GetExtensionResultFromName(subjectAltNames, type, result, dynMsg);
@@ -324,14 +287,14 @@ static void GetX509ExtensionByNameType(
 
 // Get DNS names in X509 extension.
 extern void DYN_CJGetX509DnsNames(
-    const unsigned char* derBlob, size_t length, struct ByteArrayResult* result, DynMsg* dynMsg)
+    const unsigned char* derBlob, size_t length, struct StringArrayResult* result, DynMsg* dynMsg)
 {
     GetX509ExtensionByNameType(derBlob, length, result, GEN_DNS, dynMsg);
 }
 
 // Get email addresses in X509 extension.
 extern void DYN_CJGetX509EmailAddresses(
-    const unsigned char* derBlob, size_t length, struct ByteArrayResult* result, DynMsg* dynMsg)
+    const unsigned char* derBlob, size_t length, struct StringArrayResult* result, DynMsg* dynMsg)
 {
     GetX509ExtensionByNameType(derBlob, length, result, GEN_EMAIL, dynMsg);
 }
@@ -435,7 +398,6 @@ extern void DYN_CJGetX509ExtKeyUsage(
     EXTENDED_KEY_USAGE* extusage = NULL;
     extusage = DYN_X509_get_ext_d2i(cert, NID_ext_key_usage, NULL, NULL, dynMsg);
     if (dynMsg && dynMsg->found == false) {
-        DYN_X509_free(cert, dynMsg);
         return;
     }
     StoreExtKeyUsageResult(extusage, result, dynMsg);
@@ -467,13 +429,13 @@ extern int DYN_CJVerifyX509Cert(struct RawX509Cert* rawCert, struct RawX509CertA
         return -1;
     }
     int status = 0;
-    // Create certificate store and add only root certificates as trust anchors
+    // Create certificate store and add CA and intermediate certificates
     X509_STORE* chains = DYN_X509_STORE_new(dynMsg);
     if (chains == NULL) {
         status = -1;
     }
     if (status != -1) {
-        // Add root certs as trust anchors
+        // Add root certs
         for (size_t i = 0; i < rawRoots->size; i++) {
             if (X509StoreRawCert(chains, &rawRoots->buffer[i].content, rawRoots->buffer[i].size, dynMsg) != 1) {
                 status = -1;
@@ -481,37 +443,21 @@ extern int DYN_CJVerifyX509Cert(struct RawX509Cert* rawCert, struct RawX509CertA
             }
         }
     }
-    // Build untrusted chain from intermediate certificates
-    STACK_OF(X509) * untrustedChain = NULL;
-    if (status != -1 && rawIntermediates->size > 0) {
-        untrustedChain = (STACK_OF(X509) *)DYN_OPENSSL_sk_new_null(dynMsg);
-        if (untrustedChain == NULL) {
-            status = -1;
-        } else {
-            for (size_t i = 0; i < rawIntermediates->size; i++) {
-                X509* intermediate = DYN_d2i_X509(NULL, &rawIntermediates->buffer[i].content,
-                    (long)rawIntermediates->buffer[i].size, dynMsg);
-                if (intermediate == NULL) {
-                    status = -1;
-                    break;
-                }
-                if (DYN_OPENSSL_sk_push(untrustedChain, intermediate, dynMsg) <= 0) {
-                    DYN_X509_free(intermediate, dynMsg);
-                    status = -1;
-                    break;
-                }
+    if (status != -1) {
+        // Add intermediate certs
+        for (size_t i = 0; i < rawIntermediates->size; i++) {
+            if (X509StoreRawCert(
+                    chains, &rawIntermediates->buffer[i].content, rawIntermediates->buffer[i].size, dynMsg) != 1) {
+                status = -1;
+                break;
             }
         }
     }
     X509_STORE_CTX* ctx = NULL;
     if (status != -1) {
+        // Create verification context and set certificate store
         ctx = DYN_X509_STORE_CTX_new(dynMsg);
-        if (ctx == NULL) {
-            status = -1;
-        }
-    }
-    if (status != -1) {
-        if (DYN_X509_STORE_CTX_init(ctx, chains, cert, untrustedChain, dynMsg) != 1) {
+        if (DYN_X509_STORE_CTX_init(ctx, chains, cert, NULL, dynMsg) != 1) {
             status = -1;
         }
     }
@@ -522,9 +468,6 @@ extern int DYN_CJVerifyX509Cert(struct RawX509Cert* rawCert, struct RawX509CertA
     // Clean up
     if (ctx != NULL) {
         DYN_X509_STORE_CTX_free(ctx, dynMsg);
-    }
-    if (untrustedChain != NULL) {
-        DynPopFree(untrustedChain, "X509_free", dynMsg);
     }
     if (chains != NULL) {
         DYN_X509_STORE_free(chains, dynMsg);
@@ -578,14 +521,14 @@ static void GetX509ReqExtensionByNameType(
 
 // Get DNS names in X509_REQ extension.
 extern void DYN_CJGetX509CsrDnsNames(
-    const unsigned char* derBlob, size_t length, struct ByteArrayResult* result, DynMsg* dynMsg)
+    const unsigned char* derBlob, size_t length, struct StringArrayResult* result, DynMsg* dynMsg)
 {
     GetX509ReqExtensionByNameType(derBlob, length, result, GEN_DNS, dynMsg);
 }
 
 // Get email addresses in X509_REQ extension.
 extern void DYN_CJGetX509CsrEmailAddresses(
-    const unsigned char* derBlob, size_t length, struct ByteArrayResult* result, DynMsg* dynMsg)
+    const unsigned char* derBlob, size_t length, struct StringArrayResult* result, DynMsg* dynMsg)
 {
     GetX509ReqExtensionByNameType(derBlob, length, result, GEN_EMAIL, dynMsg);
 }
@@ -675,13 +618,7 @@ extern int DYN_CJX509ReqSign(void* req, void* pkey, void* md, DynMsg* dynMsg)
 
 extern void* DYN_CJGetNamePtr(const unsigned char** data, long length, DynMsg* dynMsg)
 {
-    const unsigned char* start = *data;
-    X509_NAME* name = DYN_d2i_X509_NAME(NULL, data, length, dynMsg);
-    if (name != NULL && *data != start + length) {
-        DYN_X509_NAME_free(name, dynMsg);
-        return NULL;
-    }
-    return (void*)name;
+    return (void*)DYN_d2i_X509_NAME(NULL, data, length, dynMsg);
 }
 
 extern int DYN_CJGetNameDer(void* name, unsigned char** out, DynMsg* dynMsg)
